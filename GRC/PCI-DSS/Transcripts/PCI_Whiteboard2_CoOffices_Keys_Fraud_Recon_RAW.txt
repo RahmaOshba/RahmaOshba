@@ -1,0 +1,83 @@
+نص السبورة — الصور التسع (المجموعة الثانية)، تفريغ حرفي لما هو مكتوب، بدون تفسير. الكلمات اللي مش واضحة معلّمة بـ (؟).
+============================================================
+
+[لوحة A: Co-offices A (المخطط الأول)]
+
+العنوان: "Co-offices A" (غالباً Co-offices)
+- ATM → Switch
+- POS → Switch
+- Switch → Middleware
+- Middleware → Network: EBC - Meeza، 123 (؟)، VISA، MC
+- Switch → HSM
+- Switch → CMS (؟) (خط من الـ Middleware)
+- Middleware → Core banking
+- فوق الـ Switch: MIB (؟) و VIP (؟)
+- Switch (الثاني) على اليمين (مرسوم جزئياً)
+
+[لوحة A: Co-offices A (المخطط الثاني، مرسوم بشكل أوضح)]
+
+- ATM → Switch
+- POS → Switch
+- Switch → Network: EBC - Meeza، VISA، MC
+- Network → Switch (الثاني)
+- Switch (الثاني) → HSM
+- Switch (الثاني) → CMS
+- Switch (الثاني) → Core banking
+- Switch (الأول) → HSM
+- Switch (الأول) → CMS
+- Switch (الأول) → Core banking
+
+[لوحة E-journal (؟)]
+
+- EBC → Portal Meeza
+- VISA → Edit package / VDX (؟)
+- MC → MFX (؟)
+
+[لوحة قائمة الـ Card Lifecycle (مرقمة)]
+
+1. Issuance
+2. Delivery
+3. Activation & Set PIN
+4. Authorization
+   - Card present
+   - Card not present
+5. Settlement & Reconciliation
+6. Fraud
+7. Chargeback / Claim
+8. Call Centre
+
+[لوحة Pre-personalization (؟)]
+
+- Pre-perso (؟)
+- PCI PTS (دائرة منفصلة)
+- TMK (داخل صندوق في الأعلى، مكتوب فوقه "Terminal ... (؟)")
+- TMK (داخل صندوق ثاني)، مع PEK (؟) و HSM (؟)
+- سهم من TMK لـ PEK (؟)
+- Switch → ATM (داخل الـ Switch مكتوب ATM و RKL)
+- RKL (Remote Key Loading)
+- CMS → offline (؟)
+
+[لوحة Switch / Fraud / HSM / CMS / Core banking / Reconciliation]
+
+- TMK
+- PEK
+- ATM
+- POS
+- Switch: IST، Base24، Oasis (؟)
+- Fraud: Smartrisk (؟)، VRM (؟)
+- HSM: LMK
+- CMS: Cortex، PCMX (؟)، XCP (؟)، Smartvista (؟)
+- Core banking
+- Reconciliation
+
+الخطوط:
+- ATM → Switch
+- POS → Switch
+- Switch → Fraud
+- Switch → HSM
+- Switch → CMS
+- Switch → Core banking
+- Switch → Reconciliation
+- CMS → Reconciliation
+- Core banking → Reconciliation
+- HSM → CMS
