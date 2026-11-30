@@ -1,0 +1,137 @@
+نص السبورة — صور من المحاضرة (16 صورة)، تفريغ حرفي لما هو مكتوب، بدون تفسير. الكلمات اللي مش واضحة في الصور معلّمة بـ (؟).
+============================================================
+
+[لوحة 1: أنظمة التشغيل وقواعد البيانات والـ hardening والـ audit]
+
+أنظمة التشغيل:
+- Windows
+- Linux
+- Unix:
+  - AIX
+  - HP-UX
+  - Solaris
+
+أنظمة خاصة:
+- AS400
+- FTP - NonStop (؟)
+- z/OS (مكتوب "7 os" (؟))
+
+قواعد البيانات:
+- Oracle
+  - sqlplus
+- MS-SQL (مكتوب "$1S-SQL" (؟))
+- Postgres
+- MangeDB (؟) (غالباً MongoDB)
+- MyPHP (؟) (غالباً MySQL)
+- DB2 (؟)
+
+عناصر الـ hardening والـ controls (مرقمة):
+1. Identification
+2. Auth
+3. Authorization
+4. Patches
+5. Hardening of services:
+   - NTP
+   - Snmp v2 أو v3 (؟)
+6. Audit → Enabled / Disabled
+7. Audit policy
+8. SIEM
+
+[لوحة 2: التشفير at rest]
+
+- App-level Enc (تشفير على مستوى الـ application)
+- DB-level Enc (تشفير على مستوى الـ database):
+  - DB-level
+  - Table space level
+  - Column level
+- Storage-level Enc (تشفير على مستوى الـ storage)
+
+[لوحة 3: مكونات الـ Card Operations (تقسيم)]
+
+- Pre-perso (Pre-personalization) و Personalization → HSM
+- CMS
+- Switch → HSM
+  - Visa EditPackage / VCX، VIP
+  - MasterFile Express / MIP
+  - Meeza portal
+- Fraud
+- ATM:
+  - Aptra (Vision، Exchange، Solid Core (؟))
+  - Vynamic (؟) / Symantec EDR
+- POS → TMS
+- Settlement / Reconciliation
+- IVR → Agent (؟)، Callmanager
+- Online / Mobile
+- IPN
+- ACH
+- Collection
+
+قائمة الـ Infrastructure:
+- AD
+- DHCP
+- DNS
+- Monitoring
+- Backup
+- AV / EDR
+- Patch
+- VA (Vulnerability Assessment)
+- SIEM
+- FIM
+- FW / Network
+- WAF
+- IPS / IDS
+- MFA
+- PAM (Privileged Access Management)
+- IAM
+- NTP
+
+[لوحة 4: دائرة النطاق]
+
+- out (خارج الـ scope)
+- Non-CDE
+- CDE (المركز)
+
+[لوحة 5: دورة حياة البطاقة / الـ Business Processes (مرقمة)]
+
+1. Issuance
+2. Delivery
+3. Activation & Set PIN
+4. Authorization:
+   - Card present
+   - Card not present
+5. Settlement & Reconciliation
+6. Fraud
+7. Chargeback / Claim
+8. Call Centre
+9. E-channels:
+   - IPN
+   - Online / Mobile
+
+[لوحة 6: مبادئ أمنية (؟)]
+
+- C (Confidentiality)، I (Integrity)، A (Availability)، P (؟)
+- Need to know
+- Least privilege
+- Accountability (؟) (مكتوب "observability" (؟))
+
+[لوحة 7: Settlement & Reconciliation]
+
+- المدخلات: Switch، CMS، Core banking
+- المخرجات: Payment GW، MC، EBC (؟)، VISA
+
+[لوحة 8: مخطط Card Operations (Co-offices)]
+
+- ATM و POS → Switch
+- Switch → Middleware → Network (EBC (؟)، MeezA (؟)، VISA، MC)
+- Switch → HSM
+- HSM → CMS
+- Middleware → Core banking
+- CMS → ACS → 3D Secure server
+- Payment GW → Internet
+- Payment GW → ACS (خط)
+
+[لوحة 9: مخطط ATM و POS]
+
+- ATM → Vynamic (؟) → ATM (مركز) → RAdmin (Remote Admin) و Symantec
+- POS → TMS
+- DL (؟) مكتوبة فوق المخطط
