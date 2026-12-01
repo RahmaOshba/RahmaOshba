@@ -1,0 +1,14 @@
+نص تفريغ الفيديو (كما أُرسل من المستخدمة، بدون تعديل) — Major Change and Rescheduling Activities · Internal vs External Penetration Test · IVR vs Internal Vulnerability Scan Abbreviation · ASV Scan (PCI SSC Approved Scanning Vendor List) · External Scan After Significant Change (Public IPs Only) · External Scope Smaller than Internal Scope
+============================================================
+
+... penetration test، ولو هو internal يبقى internal penetration test زائد الـ application PT. يبقى أي major change بيخليني أعمل إيه؟ أـ reschedule الـ activity بتاعتي كلها، تمام؟ طيب.
+هي IVR مثلاً؟
+الـ internal vulnerability scan؟
+آه. بس دي IVR، أوكي؟ شوفوا ده... ده اختصار بس عشان ما أكتبش الجملة، بس ده مش هتلاقيه في الـ... في الـ standard.
+الـ IVR عموماً أنا فكرت الأول... لأني... الـ call... الـ call recording بتاع الـ... اللي هو الـ IVI call ده، ده اسمه IVR.
+بس أنا بكتب IVR بس عشان أخف الكلام و... بكتب الـ abbreviation يعني، internal vulnerability scan، بس هو مش IVR.
+تمام؟ عندنا هنا الـ external vulnerability scan زي ما قلنا Approved Scanning Vendor، PCI SSC، لو فتحنا الـ council هنعرف نجيب الـ vendor list اللي authorized إن هي تعمل scans.
+يا جدع... بقى...
+اللي جنبك كويس ده وكله... والله بقى... ماشي. ماشي.
+هنا بتتكلم برضه إن الـ ASV scan لازم يتعمل بعد أي change كبير أو أي major change في الـ environment بتاعك، طبعاً للـ public IPs. يعني ما أديش أعمل internal IP change وأعمل له ASV scan، ما هو كده كده مش exposed لبره. وخدوا بالكم من حاجة إن الـ scope بتاع الـ external activity بيبقى أصغر بكتير أوي من الـ internal؛ الـ internal دي إنت لو عندك 1000 server في الـ scope هتعمل لهم test كلهم، بس الـ external هي الـ...
+هل تحب أرتب الكلام ده أو ألخص النقاط التقنية اللي اتقالت فيه؟
