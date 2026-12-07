@@ -56,3 +56,34 @@
 - Bank / ATM في الأسفل: [غير واضح]
 
 ملاحظة: الصور مأخوذة من الكاميرا والسبورة متصورة من زوايا مختلفة. أي كلمة مش واضحة اتعلمت [غير واضح] ومتتعتمدش من غير مراجعة.
+
+============================================================
+دفعة 2 من الصور (سبورة + شاشة العرض) — نسخ يدوي، [غير واضح] للكلمات اللي مش مقروءة
+
+شريحة العرض (ترقيم أنواع الـ keys حسب الغرض):
+- 2: key used to derive unique transaction keys for devices (DUKPT)
+- 3: key used to establish a secure key relationship between an ATM and a host in a master/session architecture
+- 4: working key used to encrypt PIN blocks at an ATM
+- 5: key used to protect key exchanges between two institutions
+- 6: key used to encrypt PIN blocks exchanged between two institutions
+- 7: key used to verify PINs through PVV-based verification
+- 8: key used to protect interchange-related data
+- 9: key used for authentication or message authentication in applicable payment environments
+- البند 1 مش ظاهر في الصور دي.
+
+سبورة (LMK / TMK / Key block):
+- LMK 3DES، TMK AES
+- Key block / Variant (مكتوبين في مربعين)
+- 3DES double length: 112 / 168 bit
+- جدول صغير: Key / 3DES / AES / Variant / Key block
+- كلمة "Symmetric" فوق قائمة الـ keys
+- DES مكتوبة "DES XX" مع رقم "32 64" [غير واضح، ممكن تصحيح]
+- Asy: RSA، EC، DH
+
+سبورة (مسار الشبكة):
+- ATM → switch (فيه "2nd WK" [غير واضح]) → NPC HSM ← EDC (POS) بـ ZMK/ZPK [غير واضح]
+- CIB HSM → "Westpoint" [غير واضح]
+- Master session بين الأطراف: PIN block / PVV
+- ISO 8583: "8583" مع "52" (DE 52 = PIN block)
+
+علامات استفهام: "?" و"3" بجانب البند 7 (IWK/AWK) [غير واضح]
