@@ -87,3 +87,15 @@
 - ISO 8583: "8583" مع "52" (DE 52 = PIN block)
 
 علامات استفهام: "?" و"3" بجانب البند 7 (IWK/AWK) [غير واضح]
+
+============================================================
+دفعة 3 من الصور (سبورة) — نسخ يدوي، [غير واضح] للكلمات اللي مش مقروءة. معظم الصور مكررة لسبورات اتكتبت قبل كده.
+
+سبورة (مقارنة PCI DSS مع PCI PIN):
+- PCI-DSS تتفرع لـ: CHD (Cardholder Data) و SAD (Sensitive Authentication Data)
+- تحت SAD: CVV و PIN (في دائرة)
+- رسم ATM مع كارت وسهم، ومكتوب فوقه CHD في مستطيل
+- PCI-PIN تتفرع لـ: S و A [غير واضح، ممكن Secure / Assessment]
+- تحت PCI-PIN رسم سلسلة: P — O — O — P (شكل مستطيلات ودوائر) [غير واضح]
+- SCD (Secure Cryptographic Device): Generate و Stored
+- HSM: FIPS (140-2 level 3) أو PCI-PTS
