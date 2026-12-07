@@ -75,3 +75,65 @@
 الـ PCI بالظبط عامله نفس الكلام ده، بتعمل validation لكل الـ cryptographic modules اللي عندي. cryptographic modules زي اللي أنا عمال أتكلم فيه، تمام؟ بيعملوا testing عليها من ناحية الـ security بتاعة الـ keys والـ operations بتاعة الـ keys كلها. وبعد كدا في الآخر بيخرج في الآخر يقول لك الـ device ده certified، يعني certified FIPS أو PTS. الـ FIPS والـ PTS دول إيه؟ دول standards. الـ PCI عاملة واحد والـ NIST عاملة واحد. فأنا بشوف أو بـ certify الـ devices دي against إيه؟ الـ standards. الـ standards دي بقى بتتكلم عن إيه؟ عن كل حاجة ليها علاقة بالـ security بتاعة الـ keys.
 بتـ generate إزاي؟ بتـ store إزاي؟ physical security إزاي؟ هل أقدر أوصل للـ keys دي ولا لأ؟ وحاجات كتير جداً جداً جداً ممكن أبقى أقول لكم عليها وأوريها لكم، تمام؟ عشان كدا أنا ما أقدرش هتلاقي في الـ PCI بيقول لك إن أنا أي جهاز بستخدمه عشان أـ manage الـ keys لازم يكون يا إما FIPS 140-2 وفي levels، في level 1 و2 و3 و4، هو أقل حاجة level 2 أو أعلى، ما ينفعش يبقى أقل من level 2. فهتقول لي إيه الفرق ما بين level 1 و2 و3 و4؟ الشدة بتاعة الـ tests، الـ tests اللي هم بيعملوها على الـ module، تمام؟ فحد عنده أي سؤال يا جماعة عليه؟
 التوبيكس ممكن ما تكونش أسئلة أنا بس... طب حد عنده سؤال في اللي أنا بقوله؟ حد عنده أي سؤال؟ طيب.
+
+
+===== FILE: PCI_PIN_Whiteboard_5_Photos_Transcription_RAW.txt =====
+
+نص السبورة — PCI PIN (5 صور من السبورة، نسخ يدوي من الصور، الكلمات غير الواضحة معلّمة [غير واضح])
+============================================================
+
+الصورة 1 (IMG_5348):
+- العنوان: Keys
+- القائمة:
+  1 - LMK
+  2 - BDK (Base Derivation Key)
+  3 - TMK (Terminal Master Key)
+  4 - TPK (Terminal PIN Key)
+  5 - ZMK (Zone Master Key)
+  6 - ZPK (Zone PIN Key)
+  7 - IWK / AWK (Issuer Working Key / Acquirer Working Key)
+  8 - PVK (PIN Verification Key)
+- مجموعة PEK / DEK / KEK: PEK (PIN Enc. Key)، DEK (Data Enc. Key)، KEK (Key Enc. Key)، بيشاور على LMK (Local master key)
+- رسم أسطوانة LMK فوق، وسهم لتحت، وATM في الأسفل
+- الجانب الأيمن: HSM ← فرعين: Payment ← Payshield 10K ، وGP ← Luna ؛ وكتب جنبهم Thales وUtimaco
+- في الأسفل رسم صندوقين، وكلمة Bank [غير واضح]
+
+الصورة 2 (IMG_5349):
+- Symmetric. (فوق العنوان)
+- نفس قائمة الـ 8 keys ومجموعة PEK / DEK / KEK مع LMK
+- Fixed: 1 key، رسم ATM ⟷ HSM بخط واحد
+- Master session: رسم ATM ⟷ HSM؛ داخل ATM: Master key / KEK ، PIN key
+- في الأسفل: Fixed / Master session / DUKPT
+
+الصورة 3 (IMG_5350):
+- نفس قائمة الـ 8 keys
+- أسطوانة LMK ← BDK داخل HSM ← IPEK (مكتوب "IPEK" على سهم بيروح لـ POS)
+- DUKPT ⇒ Drive/Derive unique key per transaction [الكلمة الأولى مكتوبة "Drive" والأرجح "Derive"]
+- عداد: 20 ثم 21 (بين HSM وPOS)
+- Fixed / Master session / DUKPT
+
+الصورة 4 (IMG_5351):
+- نفس قائمة الـ 8 keys
+- PVV: First time PIN
+- ISO 9564 — Format 0 (مع دائرة حوالين 0)
+- XOR: جدول بت (1 1 0 / 0 1 1 / 0 1 1 / 0 0 0)
+- مثال PIN block: 04 1234 FFFFFF ، وتحت: 0000 | 100 | 100 | 100 PAN
+- PIN → PIN block
+- EPP: 1234
+- أوزان البت: 8 4 2 1
+- PCI-PTS
+- مكونات الـ ATM: EPP core ، Cash dispenser ، ATM controller ، [نقطة رابعة غير واضحة]
+
+الصورة 5 (IMG_5352):
+- PVV: First time PIN
+- ISO 9564 — Format 0
+- Never translate outside HSM
+- المراحل: 1 - Issuance ، 2 - Activation ، 3 - Set PIN
+- ATM: 1234 ← PIN block ← TPK
+- Switch: ZPK [غير واضح] ، PVK ، PVV
+- HSM: PVK
+- PVV = 6521
+- CMS: 1 - PAN ، 2 - Name ، 3 - No. ، 4 - Expiry ، ثم 6521 (مكتوب ومحاط)
+- Bank / ATM في الأسفل: [غير واضح]
+
+ملاحظة: الصور مأخوذة من الكاميرا والسبورة متصورة من زوايا مختلفة. أي كلمة مش واضحة اتعلمت [غير واضح] ومتتعتمدش من غير مراجعة.
