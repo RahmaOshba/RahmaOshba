@@ -99,3 +99,51 @@
 - تحت PCI-PIN رسم سلسلة: P — O — O — P (شكل مستطيلات ودوائر) [غير واضح]
 - SCD (Secure Cryptographic Device): Generate و Stored
 - HSM: FIPS (140-2 level 3) أو PCI-PTS
+
+============================================================
+دفعة 4 من الصور (سبورة) — نسخ يدوي، [غير واضح] للكلمات اللي مش مقروءة. الصور دي فيها نفس قائمة الـ keys (1-8) بس مع رسومات جديدة لتوزيع الـ keys ورسم الـ PIN block والشبكة.
+
+الصورة 1 — سبورة (PCI-PIN Symmetric):
+- القائمة: 1- LMK [Root / Main key]، 2- ZMK [Zone Master Key]، 3- ZPK، 4- TMK [Terminal Master Key] — DEK، 5- TPK — KEK، 6- BDK [Base Derivation Key]، 7- PVK، 8- WK
+- أعلى الوسط: SCP، وجواه "clear text" و "KLD" (دايرة)، سهم لجهاز صغير
+- "Validation / Eligibility" و "RKI = Remote Key Injection" (تحت)
+- RA ← CA: "ATM or KDH" (سهم)، CA مكتوب جنبه "Sign 2 cert."
+- ATM فيه TMK و Priv و Pub
+- KDH فيه Priv و Pub، ومكتوب "Key Dis. Host"
+- HSM فيه TMK
+- PK: "Validity / Status" مع رمز ريبون
+- (1) Authentication
+- يمين فوق: "1 2 | 3 4 | 5 6 key components"، وجدول A / B / C بقيم مكتوبة (A: 1 2 4 3 6 5 — B: 1 3 4 5 6 5 — C: 1 2 5 6 1 2 [غير واضح، القيم ممكن تكون مختلفة]) وتحته "KCV" في دايرة
+
+الصورة 2 — نفس السبورة مع إضافة:
+- (2) Distribution تحت الـ (1) Authentication
+- باقي الرسم زي الصورة 1
+
+الصورة 3 — سبورة تانية (الدكتور بيكتب):
+- "Symmetric" و "8 4 2 1" فوقها "1 1 1 1" وسهم لـ "15"
+- "Encryption = key"
+- "Data = PIN"
+- TPK (صندوق) فيه 0 0 0 ... و "1 2 3 4" → "PIN BLOCK"
+- "→ 0 4 1 2 3 4 F F F F F F" مع تسميات: "Format" ... "LP PIN" ... "Padding" [غير واضح في عدد الـ F]
+- "XOR" و "0000 | 1001 1111 1111 ..." [غير واضح]
+- "PIN Block" في مستطيل (الناتج)
+- "Switch" مشطوب، و جدول صغير بـ 0 و 1 (شكل مصفوفة) جنب "XOR" [غير واضح]
+
+الصورة 4 — سبورة (توزيع الـ keys وPVV):
+- القائمة 1-8 زي الصورة الأولى
+- جهاز CIB (صغير) ومكتوب "CIB" مرتين، و "PIN BLK" → "TPK"
+- Switch فيه "TPK" و "PIN BLK"
+- HSM فيه (TPK) و (PVK)
+- دايرة "PIN" و "PVK" تحت الـ HSM، وتحتها "PVV"
+- سهم من الـ HSM للـ Switch مكتوب عليه "PVV"، وسهم تاني من الـ HSM لصندوق "CMS" مكتوب عليه "PVV"
+
+الصورة 5 — سبورة (شبكة الـ Switch وCIB):
+- قائمة 1-8 زي الصورة الأولى
+- دايرة فوق: "RM / LK" [غير واضح] وجنبها دايرة "CIB" [غير واضح] وسهم "ZMK"
+- مربع في النص: "EBS" [غير واضح، ممكن Ebiz] فيه سهم من "BM" و "GEC"، وسهم تاني "CIB"
+- ATM (جهاز) و BM و "CIB" و "TPK"
+- Switch تحت الـ ATM، ومنه سهم لـ HSM
+- HSM مكتوب فيه "Translation" [غير واضح]
+- تحت HSM: "WK → ZMK" و "WK → CIB" [غير واضح]
+- يمين: صندوق "CIB" مع سهم جاي من EBS
+- تحت يمين: "Data" و "ZPK" و "WK" مكتوبين، و "IPK" مشطوبة [غير واضح]
