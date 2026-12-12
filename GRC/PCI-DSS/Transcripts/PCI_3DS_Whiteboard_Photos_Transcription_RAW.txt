@@ -35,3 +35,37 @@
 - "Acquirer" (دايرة 4)، ومنه سهم لـ Scheme (مستطيل)، ومنه سهم لـ Issuer (مستطيل فيه: PAN، CVV، Exp، Funds)
 - "[بوابة دفع]" و"3DSr" و"3DS SP" (بيضاوية)
 - "I need challenge"، ومعاها "OTP" و"URL"، وسهم من الـ ACS للـ SMS Server
+
+============================================================
+دفعة 2 من صور السبورة (5 صور) — نسخ يدوي. [غير واضح] للكلمات اللي مش مقروءة. أسماء الميرشنتس والبنوك اتشالت.
+
+صورة A (السبورة الكاملة):
+- أعلى يسار: Funds، وتفرعات: Amount، Curr، Balance، AVB (Available Balance) [غير واضح]
+- "A-Req" مع "C.I" (Card Info) وتحتها: Merch، Location، Curr، Trx info، Device info
+- دايرة "5K" و"OTP" (مثال: أي مبلغ فوق 5 آلاف = OTP)
+- "A resp": No OTP، need OTP، Rejected
+- "Authorization": ① Funds، ② CVV، وجنبها PAN، CVV، Exp
+- "3 domain security" مع "3DS client" (المتصفح) و"Payment Gateway" (PGW)، و3DS Server، والأسهم المرقمة 1 إلى 8
+- "Authentication" فوق يمين
+- "Acquirer" (دايرة ④)، "Scheme" (مستطيل ⑦)، "Issuer" (مستطيل فيه PAN، CVV، Exp، Funds)، والرد ⑧ راجع
+- "DS" و"ACS" و"Engine" و"SMS Server"، ومكتوب "I need challenge"
+- تحت: "Noon Payment gateway" و"3DSr" و"3DS SP" [بوابة دفع / مزود خدمة]
+- رسمة: Amazon، SP، 3DS (بيضاويات وخطوط) [غير واضح]
+- "10 sec" و"Resp" و"Auth" [غير واضح]
+
+صورة B:
+- نفس الرسمة الرئيسية، مع "Acquirer" و"Scheme" و"Issuer" (PAN، CVV، Exp، Funds)
+- "Noon Payment gateway"، "3DSr"، "3DS SP"
+- "A resp": No OTP، need OTP، Rejected
+
+صورة C:
+- "A-Req" مع C.I (Merch، Location، Curr، Trx info، Device info)
+- "Authorization": ① Funds، ② CVV (PAN، CVV، Exp)
+- "A resp": ✓ No OTP، ✓ need OTP، ✓ Rejected
+- "Acquirer" ④، "Scheme" ⑦، "Issuer" (PAN، CVV، Exp، Funds)
+
+صورة D:
+- 3DS client ← ③ ← ACS ← ① ← 3DS Server ← DS ← ... (مع الأسهم المرقمة)
+- "OTP xxx 156 1 2 3 4" (صندوق)
+- "I need challenge" و"OTP" و"URL"، وSMS Server
+- "A-Req" و"C.I" و"A resp" و"No OTP / need OTP / Rejected"
