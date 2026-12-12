@@ -1,0 +1,20 @@
+نص تسجيل PCI DSS — التجارة الإلكترونية (الجزء الثاني عشر من 3DS): الـ 3DS SDK والـ Sandbox، والـ Device Information، وإيه اللي ينفع يتخزن (Storage)، والـ Public Keys، وملف الـ PCI 3DS Data Matrix
+
+[ملاحظة: التفريغ زي ما اتقال، مع حذف الأسماء والجمل الجانبية. الكلام الإنجليزي اللي قاله المحاضر اتكتب زي ما هو.]
+
+— الأبلكيشن بتاعي حلو قوي، صح؟ يبقى أنا كده عندي أبلكيشن كومبوزيت جوه الأبلكيشن بتاعي. يبقى أنا عندي الأبلكيشن بتاعي الكبير، صورته الذاكرة عندي، الأبلكيشن بتاعي الكبير اللي هو الموبايل أبلكيشن بتاعي اللي بشتغل عليه. الـ 3DS SDK ده صغير كده، أهو. الـ SDK ده هو اللي بستخدمه عشان أبعت، أو عشان أحط عليه الكور داتا بتاعتي. حلو كده؟
+
+وبعدين الـ SDK ده مفصول تمامًا عن الأبلكيشن بتاعي، في Segregation ما بينهم جوه. يعني لا ينفع الأبلكيشن يقرا، ولا الأبلكيشن يلوج أي حاجة بتحصل على الـ SDK ده. الـ SDK ده بقى كده بيكلم مين؟ بعد بيمشي عادي، بيكلم الـ 3DS Server، وبعدين بيكلم الـ DS، وبعدين... فالـ SDK ده عليه Encrypt داتا فيها الـ Device Information، Encrypt بين الـ SDK والـ DS. "No, in itself is sensitive other than the context that contain device information, no value for 3DS server to log or store." (الكلام ده بالإنجليزي كما قيل).
+
+طب هل الـ SDK Encrypted Information دي الـ Storage بتاعها بيرميتد على الـ 3DS Server؟ بيرميتد على الـ DS Server؟ بيرميتد على الـ ACS؟ مش بتعملها Store في أي حاجة؛ هي بتتبعت بس، والـ Device Information بتتقري On the fly.
+
+طيب الـ Device Information نفسها لما بتتبعت للـ ACS، هل بيرميتد إنها تتعمل Store على الـ ACS؟ فأنا لو اتأسست، ولقيت الـ Device Information معمول لها Store عندي على الـ ACS، هل فيها مشكلة؟ حلو. طب لو لقيتها بقى Store عندي مثلًا على الـ 3DS Server، يبقى في حاجة غلط. في حاجة غلط، المفروض أصلًا ما أعملهاش Store. لو لقيت عندي Store ده على الـ DS Server؟ لو أنا بعمل مثلًا Environment فيها DS، يبقى عادي. فالنو هنا معناها إن هي Not permitted to be stored، على حسب بقى الداتا.
+
+عندي هنا Public Key Data. Public Key Data دي تفتكروا ما بين إيه؟ ما بين ممكن تبقى ما بين الـ 3DS والـ DS، ما بين الـ DS والـ DS. حلو قوي. يبقى أي Public Key ينفع يبقى Stored عندي في أي حتة؟ Stored على الـ ACS نفسه، أو على الـ DS نفسه، أو على الـ 3DS نفسه؟ الـ ACS Public Key: No. طيب الـ 3DS Request URL ينفع يبقى Stored؟ لا. على الـ ACS لا. الـ ACS HTTP... الـ ACS HTTP دي كده بالنسبة لي Categorized as Sensitive Information أو Sensitive Data Elements بتاعت الـ 3DS.
+
+ينفع تبقى Stored فين؟ ولا لا؟ دي هتساعدك جدًا في الأسسمنت. لو إنت رايح عند حد عنده الـ ACS بس، يبقى إنت ما يهمكش الـ DS والـ 3DS، يهمك الـ ACS بس. هتشوف إيه الـ Data Elements الموجودة عندهم على حسب الـ Environment. ممكن ما يكونش فيه Public Key، ممكن يكون فيه عادي Setup طبيعي.
+
+يبقى هل أنا كده الحتة بتاعت الـ SDK مش هتهمني في حاجة؟ هيهمني الـ Device Information بس. لما نيجي نتكلم على الـ Public Key، إنت هتسأل: إنت الـ Encryption عندك، أو الـ Communication بتحصل إزاي؟ والله أنا عندي في VPN، وعندي Public وPrivate Keys. حلو قوي. الـ Public Keys بقى Stored فين؟ هيقول لك: على الـ ACS. أقول له: ما ينفعش والله، ما ينفعش تبقى Stored على الـ ACS، لازم تبقى Stored في مكان الـ Storage فيه Permitted. على سبيل المثال، زي إيه؟ مثلًا HSM، Public Key؛ ما هو Key في الآخر، صح؟
+
+طيب، الـ Challenge Information ينفع تبقى Stored؟ ينفع تبقى Stored على الـ ACS. بديهي، ما هو الـ ACS هو اللي بيعملها: Generate، فطبيعي تبقى Stored عليه. ده فايل إيه؟ ده إيه؟ ده الـ PCI 3DS Data Matrix. ده الـ PCI عامله عشان تحدد لك إيه الداتا اللي ينفع تعمل لها Store وإيه اللي لا. تمام؟ خدوا لفة عليه وبصوا عليه في كل الداتا اللي ممكن تتخيلوها ولا تتخيلوها. مش كل الداتا اللي فيه Sensitive أو Not Permitted إني أعملها Store، في حاجات Yes وفي حاجات No. بصوا عليها هتديكم جايد كويس. ماشي؟ معلش لو عطلتكم أو حاجة، كملوا بعد.
+[التسجيل انقطع هنا]
