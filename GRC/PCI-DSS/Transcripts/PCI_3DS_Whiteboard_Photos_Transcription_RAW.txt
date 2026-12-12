@@ -1,0 +1,37 @@
+تفريغ يدوي لصور السبورة — التجارة الإلكترونية (3DS)
+[ملاحظة: النسخ يدوي من الصور. [غير واضح] للكلمات اللي مش مقروءة. أسماء الميرشنتس وبوابات الدفع اتشالت واتبدلت بـ [بوابة دفع]. وصلت 4 صور من 7 مرفوعين (الصور 5 و6 و7 مش موجودة في الرسالة).]
+
+صورة 1 — السبورة الأولى:
+- العنوان: "3 domain security" مع دايرة ①
+- يسار: PIN، E-commerce، "Authentication E-commerce"
+- وسط: 3DS client (أيقونة موبايل)، ومستطيل فيه: 3DS Server (Merchant)، DS Server (Scheme)، ACS Server (Issuer)
+- جنب الصندوق: SP (Service Provider)
+- تحت: Acquirer، PGW
+- أعلى يمين: 3DS server ← سهم ← Merchant ← سهم ← DS (Scheme) ← سهم ← ACS (Issuer)
+- خط فاصل: "Frictionless" على يسار الخط، "Auth OTP" على يمين الخط
+- يمين: صندوق ACS مكتوب فيه "RAE" [غير واضح]، و"Location، Merchant، Curr، Amt، Card، Device" (عناصر الـ risk)
+
+صورة 2 — السبورة التانية:
+- العنوان: "3 domain security" دايرة ①
+- يسار: PIN، E-commerce، "Authentication E-commerce"، "CNP" [غير واضح]
+- رسمة صغيرة: 3DS → DS → ACS (دوائر)، وتحتها "DS → ACS" و"3DS → DS"
+- وسط: DS Server و ACS Server (أسطوانتين)، ومكتوب "Authentication"
+- يمين: F5 LTM (موزع أحمال) وتحته 6 سيرفرات، والأرقام 1 ... 5 [غير واضح]
+- الشاشة اللي على اليمين (من الكمبيوتر): "Message، PReq (Preparation Request)، PRes (Preparation Response)، The returned information: card range status، ACS-supported..."
+
+صورة 3 — السبورة التالتة:
+- العنوان: "3 domain security"
+- ترقيم الأسهم 1 إلى 6
+- الأسهم: 3DS Server ← DS ← ACS، وفيه AReq ومكتوب "ARes"
+- ACS فيه Engine، وفيه سهم لـ SMS Server
+- كلام على الـ ACS: "I need challenge" و"OTP" و"URL"
+- يسار: A-Req، C.I، Merch، Location، Curr، Trx info، device info
+- صندوق OTP: "xxx 156" و"1 2 3 4"
+
+صورة 4 — السبورة الرابعة (مع الترقيم):
+- يسار: A-Req (C.I) — Merch، Location، Curr، Trx info، device info
+- "A resp": ✓ No OTP، ✓ need OTP، ✓ Rejected
+- "Authorization": ① Funds، ② CVV، وجنبها "PAN، CVV، Exp"
+- "Acquirer" (دايرة 4)، ومنه سهم لـ Scheme (مستطيل)، ومنه سهم لـ Issuer (مستطيل فيه: PAN، CVV، Exp، Funds)
+- "[بوابة دفع]" و"3DSr" و"3DS SP" (بيضاوية)
+- "I need challenge"، ومعاها "OTP" و"URL"، وسهم من الـ ACS للـ SMS Server
