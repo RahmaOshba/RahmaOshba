@@ -218,3 +218,13 @@
 3. Keys لازم تتغير حسب **Cryptoperiod**، ولو اتكشفت تتغير فوراً.
 4. Keys لازم تتوزع بطريقة **Secure** (Key Components، Tamper-evident Bags، Courier مختلف، KCV).
 5. Keys لازم يكون ليها **Custodians** (أشخاص محددين) مع **Split Knowledge** و**Dual Control**.
+
+## 3.15 — Key Components و الـ HSM و Removable Media (تكملة من PCI_Recording_Req3_KeyComponents_HSM)
+- ✅ **3.5.1 (Unreadable) على الـ Removable Media**: لو الـ PAN على USB أو Hard Disk خارجي، لازم يتشفر بـ Strong Crypto، والـ Decryption Key **ممنوع يكون مربوط بنفس اليوزر** اللي بيفتح الـ Media (Authentication مختلف عن الـ Default).
+- ✅ **Logical Access للـ Removable Media**: لو الـ Media مشفر على Level الـ File/Partition، لازم يتعمل **Logical access control** عشان الـ OS نفسه ما يقدرش يوصله بدون المفتاح.
+- ✅ **Key Storage** (3.6.1.x): المفاتيح تتخزن في **أقل عدد من الـ Custodians** (Fewest number of custodians necessary)، وفي **أماكن أو أشكال محدودة** (Few possible locations and forms).
+- ✅ **Key Hierarchy Rule**: الـ **KEK (Key Encryption Key) لازم يكون أقوى أو مساوي** للـ **DEK** (Data Encryption Key) — ممنوع الـ DEK يكون أقوى من الـ KEK.
+- ✅ **Key Check Value** بيتخزن بدل الـ Key كلير (زي Key Inventory في R03 — Check Value مش بيكشف المفتاح).
+- ✅ **Key Management Policy** لازم تحدد: إزاي الـ Key يتولد، إزاي يتخزن، إزاي يتغير، إزاي يتدمر، ومين مسؤول عن كل مرحلة.
+- ✅ **Data Discovery (Card Data Scan)**: بيتعمل على كل **Schema / Table / Column** في الـ Database؛ لو لقى PAN كلير في عمود → لازم يتعمل له Encryption أو Masking أو Tokenization، أو يتمسح.
+- المحاضر قال: "افتح الـ Table، لو لقيت رقم كارت كلير → Finding"، و"فحص الـ Wallet/Config: لو الـ Key مخزن كلير جنب الداتا المشفرة → Finding".
