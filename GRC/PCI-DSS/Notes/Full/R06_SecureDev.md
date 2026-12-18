@@ -43,7 +43,7 @@
 - ✅ **6.4.2**: الـ WAF لازم يتعمله Monitoring وبيكون Active طول الوقت.
 - ⚠ المحاضر قال إن الـ WAF بيتعمله **Learning Mode** في الأول، وبعدين **Blocking Mode** (تفاصيل في تسجيل Req6_WAF_Learning).
 
-## 6.5 — Cross-site Scripting (XSS) و Injection (شرح المحاضر)
+## 6.4 (شرح) — Cross-site Scripting (XSS) كمثال على هجمات الـ Web (شرح المحاضر، مش رقم معين)
 - المحاضر شرح **Cross-site Scripting (XSS)**: الـ Attacker بيحط كود JavaScript في الـ Input؛ الـ Website بيعرضه للمستخدم التاني؛ الـ Browser بينفذه.
 - المحاضر شرح إن الـ **Cross-site** = عملية بين موقعين (الـ Site A بيتكلم مع الـ Site B بسبب Trust غلط).
 - ⚠ المحاضر قال إن الـ Attack ده "بيخلي الـ Link يروح لموقع تاني": ده مثال تبسيطي، والـ XSS الحقيقي بيكون في الـ Input والـ Output.
@@ -55,8 +55,8 @@
 
 ## 6.7 — Change Management للـ Applications (6.5.1)  [من التسجيلات]
 - ✅ كل Change (Major أو Minor) لازم يتوثق، ويتعمله Impact Analysis على الـ PCI DSS Scope.
-- ✅ **Major Change**: لازم Approval من Change Advisory Board (CAB). **Minor Change**: ممكن يتعمل بـ Approval من الـ Manager، بس لازم يتوثق.
-- ✅ **6.5.2 (Impact)**: كل Change لازم يتوثق فيه الـ Impact على الـ Security، والـ Testing، والـ Roll-back Plan.
+- ⚠ (من معرفة عامة، مش من التسجيل) الـ Major Change محتاج Approval من مجلس تغييرات، والـ Minor بموافقة مديره ويتوثق.
+- ⚠ **6.5.2**: بعد أي تغيير كبير لازم يتأكد إن كل الـ Requirements المطبقة لسه شغالة (المحاضر قال إن الـ Impact والـ Testing والـ Roll-back لازم يتوثقوا؛ محتاج تأكيد الصياغة من الـ PDF).
 
 ## 6.8 — Payment Page و Scripts (6.4.3)  [من PaymentPage_Inventory — لسه]
 - ✅ **6.4.3**: كل Scripts على الـ Payment Page لازم يتعمل لها **Inventory** ومراجعة وتصديق (Authorization) وتسجيل Integrity.
