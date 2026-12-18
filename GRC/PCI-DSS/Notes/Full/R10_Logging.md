@@ -92,3 +92,21 @@
 4. Log Review يومي (SOC 24/7 + Automated).
 5. NTP مركزي بـ Pair، UTC، ومحمي من تغيير المستخدمين.
 6. فشل Critical Controls: Detect → Alert → Respond → Document.
+
+## 10.12 — حماية الـ Audit Logs (10.3.x)  [PCI_Recording_AuditLog_Details_Protection_IntegrityMonitoring_DailyReview]
+- ✅ **10.2.2**: كل Audit Log Entry لازم يتسجل فيه على الأقل: **User Identification، Type of Event، Date & Time، Success/Failure Indication، Origin of Event، Identity or name of affected data/system/resource**.
+- المحاضر شرح: الـ Logs فيها **Event Type**: Create / Delete / Logon / Logout / Access؛ و**Outcome**: Success / Failure.
+- ✅ **10.3.1**: الـ Audit Logs لازم تتحمي من **أي Modification أو Deletion** من الأفراد (Individuals).
+  - المحاضر قال: لو حد غيّر الـ Log بعد ما اتكتب، الـ Integrity بتاعها بتتضيع، ومينفعش نثق فيها.
+  - ✅ الـ Logs تتحفظ في **Central Log Server** أو **Secure Internal Log File** (مش على الجهاز نفسه).
+- ✅ **10.3.2 / 10.3.3**: الـ Logs لازم تتعمل لها **Backup** بسرعة لـ Log Server مركزي (Promptly backed up) خصوصاً الـ External-facing technologies.
+- ✅ **10.3.4 (Integrity Monitoring / FIM)**: لازم يكون فيه **File Integrity Monitoring** على الـ Audit Logs نفسها، عشان أي تغيير في الـ Logs الموجودة يطلع **Alert**.
+- ✅ **10.4.1 (Daily Review)**: الـ Logs دي بتتراجع **يومياً** على الأقل:
+  - كل الـ **Security Events**.
+  - كل الـ **Logs** للـ System Components اللي بتخزن أو بتعالج أو بتبعت Cardholder Data (زي CDE).
+  - كل الـ **Logs** للـ Critical System Components.
+  - كل الـ **Logs** للـ Servers والـ Components اللي بتعمل Security Functions (زي IDS/IPS، Firewall، Authentication servers).
+- ✅ **Retention (10.5.1)**: 12 شهر، ومنهم 3 شهور متاحة فوراً (online) للـ Analysis.
+- المحاضر قال: الـ Hot Log (اللوج اللي لسه بيتكتب) لازم يتعامل معاه بحذر عشان ما يتعدلش.
+- المحاضر قال: الـ Audit Log Review بيتعمل من **SOC** (الـ Tier 1 بيتابع الـ Shifts، Tier 2 بيتعامل مع الـ Investigation، Tier 3 بيعمل الـ Final Investigation).
+- المحاضر قال: الـ Escalation ممكن يوصل للـ **CISO** لو الحدث كبير.

@@ -95,3 +95,13 @@
   - المحاضر قال: الـ Password لازم تبقى **Complex**: Uppercase + Lowercase + Numbers + Special Characters.
   - ⚠ مثال المحاضر: `محمد@12334` — الـ Complexity موجود لكن محتاج يبقى 12 حرف (ده فيه 10 حروف تقريباً).
 - المحاضر قال: "لو السيستم ما بيدعمش 12، ممكن 8 بعد Documentation" — ✅ ده متفق مع 8.3.6 (لحد ما يتحدث).
+
+## 8.11 — Application Credentials و Debug Logs  [PCI_Recording_Logs_NoCredentials_8.6.3_TRA_Passwords_Physical_Scope]
+- ✅ **8.6.2**: ممنوع إن الـ **Username أو Password أو أي Authentication Factor** يتكتب **Hard-coded** في الكود أو الـ Configuration files (Plain / Masked / Encrypted غير آمن).
+- ✅ **8.6.3**: ممنوع إن الـ Passwords تتخزن في **Error Logs / Debug Logs / Exception Files**. المحاضر قال: "لو حد عمل Error، الـ Log بيسجل الـ Username والـ Password بالغلط؛ ده ممنوع."
+- ✅ **8.3.9 / Application Password Rotation**: الـ Application Passwords لازم تتغير **Periodically** حسب الـ **Targeted Risk Analysis** (المحاضر قال: "it's your call" — تقدر تحدد 90 يوم أو أقل حسب الـ Risk).
+- المحاضر قال: الـ Password Complexity لازم تتحدد حسب الـ TRA، لكن الـ Minimum 12 characters (8.3.6) بيفضل الأساس (المحاضر قال: "الـ 8 ممكن لو فيه Exception موثق").
+- ✅ الـ **Exception** لازم يتوثق بالـ TRA، ويتعمل له Review.
+
+## 8.12 — Physical Scope و Access Cards (من نفس التسجيل)
+- المحاضر ربط الـ Physical Scope بالـ Data Center والـ Paper Storage والـ Archive. الـ Scope بيتحدد بالـ **Location** اللي فيها داتا كارت، مش بالـ Floor كله.

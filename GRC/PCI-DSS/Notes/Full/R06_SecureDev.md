@@ -77,3 +77,44 @@
 4. Change Management موثق، Major عليه CAB.
 5. Application Owner مسؤول عن الـ WAF وال Configuration.
 6. ⚠ Scripts على الـ Payment Page: Inventory + Integrity (6.4.3).
+
+## 6.12 — Secure Development Training و Code Review  [PCI_Recording_Req6_Secure_Dev_Training_Review]
+- ✅ **6.2.1 (Secure Software Development)**: الـ Bespoke و Custom Software لازم يتطور بـ **Industry Standards** (زي OWASP) وبـ Security Requirements موثقة. المحاضر قال: "الـ Hardening Standard للـ Development" زي الـ Hardening للـ System.
+- ✅ **Secure Coding**: الـ Code لازم يستخدم **Strong Encryption** (Accepted Algorithms)، و**Authentication & Logging** متسقين مع PCI (مثلاً ممنوع Generate application بدون Username/Password).
+- ✅ **Security at every stage**: لازم يتدمج الـ Security في كل مرحلة من مراحل التطوير (Requirements → Design → Code → Test → Release).
+- ✅ **Code Review**: الـ Source Code لازم يتراجع (Source Code Review) قبل الـ Release؛ ده مختلف عن **Quality Review** (اللي بيتأكد إن الـ Function شغال) — **Secure Code Review** بيتأكد إن الـ Code آمن.
+- ✅ **Developer Training**: الـ Developers اللي بيشتغلوا على Bespoke و Custom Software لازم يتدربوا **كل 12 شهر** على Secure Development (مرتبط باللغة اللي بيشتغلوا بيها، Java مثلاً).
+- ✅ **Security Testing Tools**: الـ Developer لازم يعرف يستخدم أدوات الـ Vulnerability Scanning (زي Nessus أو Burp) على الـ Code.
+- المحاضر قال: الـ **Pentest (Penetration Test)** وال**Code Review** مش نفس الحاجة؛ الـ Code Review بيتعمل على الـ Source، والـ Pentest بيتعمل على الـ Running application.
+- المحاضر قال: ممكن الـ Code Review أو Pentest يتعمل من **Third-party (Outsource)** والـ Entity بتراجع الـ Report.
+- ⚠ المحاضر قال إن الـ Pentest Report لازم يتراجع "الـ Scope والـ Methodology والـ Date" ومش بس النتيجة.
+- ✅ **Software Images**: الـ Image بتاعة الـ Application بعد الـ Build لازم تتخزن بشكل آمن (Encrypted Repository).
+
+## 6.13 — Payment Page Scripts و Script Inventory (6.4.3)  [من WAF_Learning_Superseded_PaymentScripts_Change]
+- ✅ **6.4.3**: كل الـ **Scripts** اللي بتتحمل في صفحة الدفع (Payment Page) لازم:
+  1. تتعمل لها **Inventory** (قايمة بكل Script وفين).
+  2. تتأكد إنها **Authorized** (مصرح بيها).
+  3. تتأكد إن الـ **Integrity** بتاعها سليمة (زي Subresource Integrity أو Hash).
+- المحاضر شرح الخطر: الـ Script ممكن يتغير ويسرق بيانات الكارت (Magecart-type attack) وده بيحصل بدون ما الـ Customer يلاحظ.
+- ✅ الـ Script Inventory لازم يتراجع ويتحدث.
+- المحاضر قال: الـ **Payment links** (روابط الدفع) كمان لازم تكون Authorized وMonitored.
+
+## 6.14 — WAF Learning Mode و Blocking Mode (6.4.2)
+- ✅ **Learning Mode**: الـ WAF بيتعلم السلوك الطبيعي للتطبيق (شهر أو شهرين) بدون ما يبلوك.
+- ✅ **Blocking Mode**: بعد التعلم، بيتحول لـ Blocking ويطبق الـ Rules اللي بتمنع الـ Attacks.
+- ✅ **6.4.2 (Automated technical solution)**: الـ WAF لازم يكون **Automated** و**Generates immediate alerts** لأي Attack.
+- المحاضر قال: الـ WAF لازم يبقى عنده **Integrity Monitoring** ومتزامن مع الـ SIEM.
+- ⚠ **Superseded Requirement** (المحاضر قال): 6.4.1 اتشال وبقى مكانه 6.4.2 بعد **31 مارس 2025** (⚠ محتاج تأكيد التاريخ من المعيار، والمحاضر قال إن الـ Requirement الجديد بيتحط محل القديم). يعني من بعد التاريخ ده، 6.4.2 هو المطلوب.
+- ⚠ المحاضر قال إن الـ Requirement المحدد بيتعمل له Applicability بـ "Not Applicable" لو اتبدل.
+
+## 6.15 — Change Management للـ Applications (6.5.1 و 6.5.2)  [من التسجيل]
+- ✅ **6.5.1**: كل تغيير في الـ System Components في الـ Production لازم:
+  1. يكون ليه **Reason** (سبب) ووصف.
+  2. يكون ليه **Security Impact Documentation** (توثيق التأثير الأمني).
+  3. يكون ليه **Approval** من مسؤول مخول.
+  4. يكون ليه **Testing** قبل الـ Production.
+  5. يكون ليه **Rollback Procedure** (طريقة الرجوع).
+- ✅ المحاضر قال: "لازم يكون فيه **Test Server** على الأقل في كل Environment".
+- ✅ **6.5.x (Bespoke & Custom)**: كل Update لازم يتعمل له Test وتتأكد إنه Compliant مع 6.2.1 (Source code review و Vulnerability scan).
+
+## 6.16 — Pentest و Authenticated vs Unauthenticated Scans  [PCI_Recording_Req6_Authenticated_vs_Unauthenticated] — ⚠ لسه ما اتقرأش (هيتضاف).

@@ -69,3 +69,55 @@
 - 11.3 Internal scan كل ربع سنة + Rescan لحد ما يخلص High/Critical + Qualified & Independent.
 - 11.4 Pentests + Segmentation Pentest كل سنة وبعد أي تغيير.
 - أي Medium/Low ليه Target Time Frame مكتوب في Risk Analysis.
+
+## 11.5 — Authenticated vs Unauthenticated Scans  [PCI_Recording_Authenticated_vs_Unauthenticated_Scans_Pentest_ASV_Invalid_Scan]
+- المحاضر شرح:
+  - **Unauthenticated (Non-credentialed) Scan**: الـ Scanner بيفحص من بره بدون يوزر وباسورد. بيطلع فايندنجز أقل (مثال: 500–700).
+  - **Authenticated (Credentialed) Scan**: الـ Scanner بيدخل بيوزر وباسورد على السيستم، فبيشوف الـ Packages والـ Patches والـ Configurations، وبيطلع فايندنجز أكتر (مثال: 80,000 فايندنج ⚠ رقم المحاضر).
+  - المحاضر قال: الـ Authenticated أدق وأشمل، والـ Unauthenticated بيقيس الـ Exposure من بره.
+- ✅ الـ **Internal Vulnerability Scan** لازم يتعمل **Authenticated** (ده مش شرط في المعيار 11.3.1.x بس المحاضر قال إنه الأفضل والـ Assessor بيتوقعه).
+- ✅ الـ **External ASV Scan** بيتعمل **Unauthenticated** (المحاضر قال).
+- **الفرق بين الـ Scans والـ Pentest**:
+  - Vulnerability Scan: أداة (Tool) بتشتغل تلقائياً وبتطلع قايمة فايندنجز. مش بتستغل الـ Vulnerability.
+  - Penetration Test: إنسان (Human Element) بيستغل الـ Vulnerability ويثبت إنها بتأثر.
+- ✅ **Internal / External Pentest**: الـ Pentester بيبعت Requests ويتابع الـ Response، وبيحدد الـ Severity بنفسه (Subjective).
+- المحاضر قال: الـ Pentest **لازم يكون Clean** (مفيش أي Finding)؛ ⚠ ده مش شرط في المعيار؛ المعيار بيطلب إن الـ Findings تتحل وتتعمل لها Retest.
+- ✅ **Exploit**: الـ Pentest ممكن يعمل Exploit؛ ولو حصل Crash للسيستم يتوثق. المحاضر قال: "لو وقعت السيستم كله، ده مش مقبول في الـ Production".
+- ✅ **Invalid Scan** (المحاضر شرح): لو الـ Scan اتعمل على Public IP بتاع الـ Entity وفيه فايندنجز، والـ Scan نفسه اتعمل من الداخل بـ Credentials، الـ ASV بيعتبره **Invalid** لأن الـ External Scan لازم يكون من الخارج.
+- ✅ **Concurrent Session** (من المحاضر): لو الـ Scanner عمل 2 Sessions بنفس الـ User في نفس الوقت، ده بيتسجل كـ Finding.
+
+## 11.6 — Vulnerability Management Lifecycle (المحاضر قال)
+1. **Identify**: الـ Scan يطلع الـ Vulnerabilities.
+2. **Rank**: بـ CVSS + Asset Position (مش CVSS وحده).
+3. **Remediate**: High/Critical لازم تتحل خلال الكوارتر؛ Medium/Low بـ Target Time Frame.
+4. **Retest / Rescan**: للتأكد إنها اتحلت.
+5. **Report**: Evidence للـ Assessor.
+- المحاضر قال: **Target Risk Analysis** لأي Vulnerability مش هتتحل في الـ Timeframe.
+- المحاضر قال: الـ Vulnerability Database لازم يتحدث يومياً (Automated update) عشان الـ Scan يكون دقيق.
+
+## 11.7 — ASV (Approved Scanning Vendor) و External Scan
+- ✅ **11.3.2**: الـ External ASV Scan بيتعمل **كل ربع سنة** (Quarterly) بواسطة ASV معتمد من PCI SSC.
+- ✅ الـ ASV بيعمل Scan، ولو فيه Failing Findings (CVSS ≥ 4.0 ⚠ حسب المعيار الحالي) لازم تتحل وتتعمل Rescan.
+- المحاضر قال: الـ ASV Report لازم يتقدم للـ Assessor كـ Evidence.
+- ⚠ المحاضر قال إن الـ **Invalid Scan** ممكن يتعمل فيه Re-run.
+
+## 11.8 — Penetration Test Frequency و Service Provider  [PCI_Recording_Pentest_Methodology_ServiceProvider_Frequency_ChangeDetection_Tamper]
+- ✅ **11.4.2 / 11.4.3**: الـ **Internal** و**External Penetration Test** بيتعمل **مرة كل سنة** على الأقل، وبعد أي Significant Change.
+- ✅ **Service Provider** (المحاضر قال): الـ Pentest بيتعمل **مرتين كل سنة** (كل 6 شهور) — ده متفق مع الـ Additional requirement للـ SP (⚠ محتاج تأكيد الرقم).
+- المحاضر ذكر مثال: شركة موبايل ماني (Mobile Money) بتطبع وتكرر كروت → تعتبر **Service Provider** → Pentest مرتين في السنة.
+- ✅ **Pentest Methodology**: لازم يكون موثق، ويتذكر في الـ Report (internal و external).
+- ✅ **Segmentation Test**: لو الـ Entity بتعمل Segmentation، الـ Pentest بيتعمل على الـ Segmentation Controls كل سنة وبعد التغيير (11.4.5). ولو Service Provider: كل 6 شهور (11.4.6).
+- المحاضر قال: الـ **Pentest** ممكن يتعمل من **Internal Team** أو **External Vendor**، وكله مقبول لو مؤهل. الاستثناء الوحيد: **External ASV Scan لازم يكون من ASV معتمد**.
+- ✅ **Non-exploited Vulnerabilities**: الـ Vulnerability اللي متعملهاش Exploit ممكن تبقى Information فقط (زي ما المحاضر قال)، لكن لازم تتحل حسب الـ Risk.
+- ✅ **Pentest بيتعمل على الـ Internal IP** (من جوه الشبكة) وعلى الـ External IP (من بره).
+- المحاضر شرح: البنك الصغير ممكن يكون عنده 2–8 Public IPs بس، مش 50–60.
+
+## 11.9 — Change Detection و Tamper Detection (11.5.2 و 11.6.1)  [نفس التسجيل]
+- ✅ **11.5.1**: الـ **Intrusion Detection / Prevention (IDS/IPS)** لازم يبقى شغال على كل الـ Perimeter و على الـ CDE.
+- ✅ **11.5.2 (Change Detection)**: لازم يكون فيه **Change-detection Mechanism** (زي FIM) على الـ Critical Files، وبيتعمل له **Comparison مرة في الأسبوع على الأقل** (Weekly).
+  - المحاضر قال: الـ Critical File Comparison بيتعمل بين الـ Current Copy وبين الـ Baseline/Backup عشان يتأكد إنهم متطابقين.
+  - بيتبلغ عن: Unauthorized modification، Change، Addition، Deletion.
+- ✅ **11.6.1 (Tamper Detection)**: على الـ Payment Pages لازم يكون فيه **Tamper Detection** يبلغ الموظفين عن أي تعديل غير مصرح في الـ HTTP Headers أو الـ Script Content (Security-impacting).
+  - المحاضر قال: ده متعلق بالـ Script Integrity (6.4.3).
+- ✅ **Alert Triggers**: أي تغيير في الـ Critical Files أو الـ Payment Page = **Alert** فوري.
+- ✅ **Change Detection** متعلق بالـ Requirement 11.5.2 (وده اللي المحاضر قال إنه "زي الفايل انتجريتي مونيتورنج").

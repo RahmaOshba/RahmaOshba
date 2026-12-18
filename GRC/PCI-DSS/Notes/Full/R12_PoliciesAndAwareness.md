@@ -80,3 +80,20 @@
 6. TPSP: List + Agreement + AOC + Due Diligence + Annual review.
 7. IR Plan موثق ومختبر سنوياً.
 8. Change Management: Justification → Approval → Test → Implement → Rollback → Document.
+
+## 12.13 — تفاصيل من تسجيل PaymentPage_Inventory_Security_Policy_AUP_CISO_TRA  [PCI_Recording_PaymentPage_Inventory_Security_Policy_AUP_CISO_TRA]
+- ✅ **6.4.3 / 11.6.1 (Payment Page)**: الـ Payment Page لازم يكون ليها **Inventory** (داخل الـ Asset Inventory) وتتراجع الـ Scripts، ولازم يبقى فيها **Change/Tamper detection** يتراجع **Weekly** على الأقل (أو Periodic حسب TRA موثق).
+- المحاضر قال: الـ Payment Page لازم تشتغل **HTTPS** بس، مش HTTP.
+- ✅ **12.1.1 Information Security Policy**: لازم تتراجع **مرة في السنة** على الأقل، ولازم تتحدث كلما حصل تغيير. أي Policy بتتغير لازم يتعمل لها **Re-approval**.
+- ✅ **12.1.2 / 12.4.1 — Responsibility**: الـ Information Security Responsibility لازم يتحدد **رسمياً** لـ **CISO** (Chief Information Security Officer) في الـ Policy، ويتحدد دور كل واحد: CISO، Head of IT، Analyst، Pentester، Junior.
+- ✅ **12.2 — Acceptable Use Policy (AUP)**: لازم تبين الاستخدام المسموح للـ Technology: الأجهزة (Laptops، Servers)، الـ Software المعتمد، والـ Licenses، والـ Approval لأي Software جديد.
+  - المحاضر مثال: "لو هتنزل AutoCAD على لابتوب الشركة، لازم يبقى عندك Approval".
+  - ✅ الـ **Approved Software List** لازم يتراجع.
+- ✅ **12.3.1 — Targeted Risk Analysis (TRA)**: لكل Requirement فيها Frequency مرن أو Customized Approach، لازم يتعمل TRA موثق يشمل:
+  1. **تحديد الـ Asset** اللي بيتحمي.
+  2. **تحديد الـ Threat** (التهديد).
+  3. **تحديد الـ Vulnerability** أو العوامل اللي بتزود الـ Likelihood والـ Impact.
+  4. **تحليل النتيجة** (Risk Rating).
+  - ✅ **Review للـ TRA كل 12 شهر** عشان يتأكد إنها لسه صح.
+  - ✅ الـ TRA لازم يتعمل **لكل Requirement** فيها Customized Approach.
+- ⚠ المحاضر قال: "الـ Monitoring بالـ Weekly أو Periodic بناءً على TRA" — ده بيتكرر في الـ Requirements (11.5.2، 11.6.1).
