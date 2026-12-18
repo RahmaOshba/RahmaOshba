@@ -34,3 +34,7 @@
 - Req5: ZeroDay_NotAtRisk ✅، Req5End_AuditLogs_SIEM_Antiphishing ✅ (جزء) → R05_Malware.md ✅
 - ⚠ Req4to12_Overview: الجزء الذي بعد Req 5 (Req6-12 شرح المحاضر) مكتوب في المجموعة ولازم يتسحب في R06-R12.
 - ⚠ Req4-7 Combined (120 KB) ومن غير مراجعة لأن كل ملف منه موجود فردياً.
+
+## تحديث — Req6 (جزئي)
+- اتقرأ: Req6_Start ✅، Req6_Environments ✅، AppOwner_WAF ✅، Req6_Vuln_Risk ✅ → R06_SecureDev.md (جزئي، مكتوب)
+- لسه: Req6_Secure_Dev_Training_Review، Req6_WAF_Learning_Superseded_PaymentScripts_Change، Authenticated_vs_Unauth_Scans_Pentest_ASV_Invalid_Scan، Pentest_Methodology_ServiceProvider_Frequency_ChangeDetection_Tamper، PaymentPage_Inventory_Security_Policy_AUP_CISO_TRA (جروب الكروت)، Req6_Changes_Manual_vs_Auto_Review (جروب Assessment)
