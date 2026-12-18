@@ -140,7 +140,6 @@
 - **الحل:** Compensating Control:
   1. Restrict Access (قيّد الوصول).
   2. Limit Path (قلل المسار).
-  3. Log & Monitor.
 - ✅ مع الـ Compensating Control لازم:
   - **Targeted Risk Analysis**.
   - **Risk Acceptance Memo** للـ Board (Minutes of Meeting، وتتعمل من QSA أو Consultant).
