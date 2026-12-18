@@ -48,3 +48,8 @@
 ## تحديث — Req9 و Req12 (جزئي)
 - Req9: POI ✅، Archive_Room ✅، Media_Backup ✅ → R09_PhysicalAndPOI.md (مكتوب، معاد كتابته بالكامل)
 - Req12: ChangeMgmt ✅ (جزء)، SecurityAwareness ✅ (جزء) → R12_PoliciesAndAwareness.md (مكتوب، جزئي)
+
+## الحالة النهائية (آخر تحديث)
+- كل التسجيلات الفردية (133 ملف txt في Transcripts) اتقرأت أو اتراجعت، ما عدا الملفات المجمّعة المكررة (PCI_Recordings_RAW و Req4-7 Combined) اللي محتواها موجود في التسجيلات الفردية.
+- ملفات أُعيد تلخيصها بسرعة أكبر (محتاجة مراجعة تانية لو عايزة تفاصيل أكتر): CentralBank_Vendor_Selection، DataFlow_Rules، CDEAccess_Spoofing، Consecutive_Years، Scoping_NetAudit، Tokenization_Masking_TPSP (الجزء الأخير).
+- الملف النهائي: PCI_DSS_Complete_Summary.pdf (95 صفحة) — بيجمع كل الملفات دي + ملحق تغطية التسجيلات.
