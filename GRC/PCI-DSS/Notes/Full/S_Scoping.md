@@ -202,3 +202,151 @@
 - ✅ **Interview Notes**: الـ Assessor يكتب اسم الشخص اللي قابله، وتايتله، وتاريخ اللقاء (من غير رقم التليفون في الـ Report).
 - المحاضر قال: "ما ينفعش تعمل Assessment على مكان وترجع تكتب بدون ما تفهم البيزنس؛ لازم تفهم كل حاجة وأنت في المكان".
 - ✅ **Agenda للـ Meetings**: الـ Assessor بيعمل Agenda لكل Meeting (Network، Database، Application، Physical) بالـ Requirements المطلوبة وبالـ Evidence.
+
+## S16 — Onsite و Remote Locations و Scope Finding  [PCI_Recording_Onsite_Remote_Locations_Scope_Finding_ImproperStorage_Recommendations]
+- ✅ **Locations Scope**: كل Location فيه Card Data لازم يتحدد: **Data Center**، **Branch** (فرع فيه كروت)، **Processing Center**، **Archive Room**، **Remote site** (فرع بعيد).
+- ✅ **Remote Locations**: لو فيه مكان بعيد (مثلاً فرع أو مكتب بعيد)، الـ Assessor ممكن يعمل **Interview عن بُعد** (Online Meeting) بس لازم يتوثق.
+- ✅ **Service Provider Locations**: لو الـ Service Provider مش PCI Certified، الـ Assessor لازم يروح بنفسه (Onsite) أو يعمل Audit للـ Outsourced Services.
+- ✅ **Scope Report Structure**: التمبلت بيتكتب فيه: Scope Summary، Locations، Systems، Data Flows، Connected systems، Excluded (مع السبب).
+- ✅ **Finding Prioritization**: الـ Findings بتترتب من **Critical** (لو فيه داتا كلير) لـ **Low**؛ والـ Critical بيتعالج فوراً.
+- المحاضر قال: "الـ Finding الأول لازم يكون Data Protection (PAN storage) لأنه الأخطر".
+- ✅ **Improper Storage Finding**: لو لقيت PAN مكتوب على ورقة أو مخزن في Excel غير مشفر أو في Folder مفتوح → Finding على Req 3.
+- المحاضر ذكر **Recommendations**: لازم كل Finding يتكتب معاه Recommendation (الحل المقترح) وTime frame.
+
+## S17 — Payment Channels و Excluded CMS و Risk Acceptance و Regulator Scope  [PCI_Recording_Payment_Channels_Excluded_CMS_Risk_Acceptance_Regulator_Scope]
+- ✅ **Payment Channels**: Card Present (POS، ATM، Contactless، Tap/Swipe/Chip)، Card Not Present (E-commerce، Mail Order / Telephone Order MOTO)، و**Mobile Payments** (Biometric / NFC).
+- المحاضر ذكر **MOTO** (Mail Order / Telephone Order): الكارت بيتدخل بالتليفون أو بالبريد؛ مش موجود في الـ Scope لو ما بيخزنش الداتا.
+- المحاضر ذكر مثال: بصمة الإيد (Biometric Payment) في أفريقيا.
+- ✅ **Excluded CMS**: لو فيه CMS (Card Management System) متعمل له **Exclusion** بسبب إنه Outsourced ومتعزل بـ Segmentation موثق.
+- ✅ **Risk Acceptance**: لو فيه Risk مقبول من الإدارة، لازم يتوثق بـ Memo مكتوب وموقع من Senior Management.
+- ✅ **Regulator Scope**: البنك المركزي (CBE) ممكن يطلب Requirements إضافية؛ الـ Assessment بيتعمل حسب الـ Regulator's requirements بالإضافة لـ PCI.
+- ✅ **Scoping Method (Assessor)**: الـ Assessor بيعمل Scoping بناءً على **Segmentation** (الشبكة)؛ ده الـ Basis.
+- المحاضر قال: "الـ Scope بيتحدد بالـ Network Segmentation مش بالبزنس؛ لو السيستم منفصل بالـ Network، هو خارج الـ Scope".
+- ✅ **Assessor Independence**: الـ Assessor لازم يكون مستقل ومش عمل Consulting لنفس العميل (زي S3).
+
+## S18 — الـ Quarters والـ Missed Scans و Backdating و الأخلاقيات  [PCI_Recording_Quarter_Counting_Missed_Scans_Backdating_Evidence_Ethics]
+- ✅ **Quarter Counting**: الـ Assessment بيحسب الـ Quarters بالتاريخ الفعلي؛ كل Quarter = 3 شهور، ولازم يكون فيه Evidence لكل Quarter مش لـ 4 Quarters وهمية.
+- ✅ **Missed Scans**: لو Scan اتفوّت في Quarter، ده **Finding** (Non-compliant لـ 11.3.1)؛ مش ممكن يتعوض بعدين بتاريخ قديم.
+- ✅ **Backdating (ممنوع)**: **ممنوع تكتب تاريخ قديم على Evidence أو Report** عشان تبين إن الـ Scan اتعمل في وقته. ده Violation أخلاقي وقانوني.
+- المحاضر قال: "لو الـ Client فاتته Quarter، الحل الصح: يعمل Scan دلوقتي، ويكتب الـ Finding إن الـ Quarter اتفوتت، ويعمل Risk Analysis".
+- ✅ **Ethics للـ Assessor**: الـ Assessor مش بيكتب حاجة غلط عشان يرضي العميل؛ الـ Assessment لازم يكون Objective.
+- ✅ **Evidence Integrity**: الـ Evidence يتاخد بالتاريخ الحقيقي، ومتخرجش منه أي حاجة.
+
+## S19 — PAN Masking في الـ Assessment و الـ Reporting  [PCI_Recording_Req3_4_PAN_Masking_Assessment_Reporting]
+- ✅ **BIN (Bank Identification Number)**: أول 6 أرقام (أو 8 حسب البنك). بيحدد نوع الكارت والـ Issuer.
+- ✅ **PAN Display Masking (3.4.1)**: المعيار بيسمح بعرض: **BIN + آخر 4 أرقام** بس (أو أقل حسب الـ Business Need)؛ الباقي لازم يتعمله Mask (XXXX).
+- ✅ **Test Procedure**: 
+  1. اتأكد إن الـ Policy بتقول إن الـ Masking مطلوب.
+  2. شوف الـ System Configuration (إزاي الـ Masking متعمل).
+  3. شوف الـ Screenshots بعينك.
+- ✅ **الهدف**: إن الـ Screen ما يتصورش ولا يتشافش من حد مش مصرح له (Shoulder surfing / Screen capture).
+- ✅ **Access Control للـ Full PAN**: مسموح بس للـ Users اللي محتاجينه للـ Business (Settlement، Fraud، Chargeback).
+- المحاضر قال: "لو فيه Screen بيعرض Full PAN على Application → Finding" — و"الـ Risk ده متعمله Compensating Control: Role-based access".
+- ✅ **Reporting**: الـ Assessor بيكتب الـ Finding بـ Location (Screen name)، والـ Evidence (Screenshot ومرجع الـ Configuration).
+
+## S20 — Change Review (Manual vs Automated) و Secure Code Review  [PCI_Recording_Req6_Changes_Manual_vs_Auto_Review_Evidence]
+- ✅ **Manual Code Review**: مراجعة الكود سطر بسطر بواسطة Developer أو Pentester — بيكشف الـ Logic Flaws.
+- ✅ **Automated Code Review (SAST)**: أداة (زي SonarQube أو Checkmarx) بتعمل Scan للكود وبتطلع Vulnerabilities تلقائياً.
+- ✅ **Secure Code Review (6.2.3)**: لازم يتعمل Review للكود (Manual أو Automated أو الاتنين) **قبل الـ Release**، والـ Review لازم يتعمل بواسطة شخص غير المطور (Independent) أو Senior.
+- ✅ **Major Change**: أي تغيير كبير (Code/Function) لازم يتعمله: Code Review + Vulnerability Scan + Pentest.
+- ✅ **Minor Change** (مثال: تغيير Logo): مش محتاج Pentest، بس Review بسيط.
+- ✅ **Dynamic & Static Testing**: الـ Static = بيتعمل على الكود بدون تشغيل (SAST)؛ الـ Dynamic = بيتعمل وقت التشغيل (DAST).
+- المحاضر قال: "الـ Frontend (JavaScript) بيتعمل له Review؛ الـ Backend (Server-side) ممكن يبقى Third-party، ولازم يتعمل له Evidence".
+- ✅ **Third-party Software**: بيتعمل له Review بالـ Vendor Report أو Penetration Report.
+
+## S21 — الـ Retention 90 يوم و Card Destruction و Access Revocation و الـ Visitors (Req9 Assessment)  [PCI_Recording_Retention_90Days_Card_Destruction_AccessRevocation_Visitors]
+- ✅ **90-Day Rule**: لو الـ Access Badge أو الـ Physical access ما اتستخدمش لمدة **90 يوم** → لازم يتعمل له **Revocation** (إلغاء). الـ Review بيتعمل كل 90 يوم.
+- ✅ **Access Revocation**: لما موظف يخرج من الشركة، الـ Access لازم يتلغي **فوراً** (في نفس اليوم).
+- ✅ **Visitor Logs** لازم تتحفظ **3 شهور** على الأقل (⚠ حسب المحاضر).
+- المحاضر شرح مثال حساب: لو النهارده 1/12، الـ 90 يوم = 1/9. أي Record أقدم من 1/9 لازم يتمسح أو يتراجع.
+- ✅ **Card Destruction (الكارت الفيزيكال)**: الكارت المرتجع أو الملغي لازم يتعمله **Destruction** (Cross-cut Shredder أو Incineration) مع تسجيل (Log).
+- ✅ **Pre-sealed Card Stock**: الكروت الفاضية (Blank cards) والـ PIN Mailers محتاجة **Inventory وControl** زي أي Media.
+- المحاضر قال: "الـ PIN Mailer ممكن يتحط في Secure Storage ويتحسب الـ Inventory بتاعه".
+
+## S22 — SAD Storage و Compensating Control و Assessment Jobs  [PCI_Recording_SAD_Storage_Compensating_Control_Assessment_Jobs]
+- ✅ **Finding Example**: "The assessor observed that sensitive authentication data (CVV, PIN Block) is being stored in clear text file in multiple locations". ده **Finding** على Req 3.3.1.
+- ✅ **Recommendation**: "Remove the SAD after authorization" + "Implement secure deletion" + "Review logs and backups".
+- ✅ **Compensating Control للـ SAD**: المحاضر قال إن الـ SAD **مفيش Compensating Control لها** (Not eligible for customized approach) — الحل الوحيد: الحذف.
+- ✅ **Risk Rating vs Compliance**: المحاضر قال: "الـ Risk Rating مش بيحدد Compliance؛ الـ Compliance بيتحدد بالـ Requirement نفسه". لو فيه SAD مخزن = Non-compliant بغض النظر عن الـ Risk.
+- المحاضر شرح **Assessment Job Roles**: الـ Assessor، الـ Team Lead، الـ QA Reviewer، الـ Client Contact. كل واحد ليه مسؤولية واضحة.
+- ✅ **Report Review Cycle**: الـ Report بيتراجع أكتر من مرة (Draft → Review → Final) قبل ما يتوقع.
+- المحاضر قال: "الـ Assessment مش بيخلص بالـ Finding؛ بيخلص بالـ Retest بعد الـ Remediation".
+
+## S23 — Scope Encryption و PIN Flow و Card Issuance و Chargeback (Scoping)  [PCI_Recording_Scope_Encryption_PINFlow_CardIssuance_Chargeback]
+- ✅ **Scope بيشمل**: كل الـ Systems اللي بتعالج أو تخزن أو تنقل: PAN، Expiry، CVV، PIN Block، Track data.
+- ✅ **PIN Flow في الـ Scope**: ATM/POS → Switch → HSM → Issuer → Core Banking. كل Component في الـ Flow في الـ Scope.
+- ✅ **Card Issuance في الـ Scope**: CMS + Card Production + Personalization + Delivery.
+- ✅ **Chargeback**: عملية طلب استرداد من العميل؛ البنك بيرجع الـ Transaction ويراجع الـ PAN والـ Evidence. الـ Chargeback System في الـ Scope لو بيعرض PAN.
+- المحاضر قال: "الـ Encryption هو الـ Control اللي بيخلي الـ System Scope مخفف، بس لازم الـ Keys تكون منفصلة".
+
+## S24 — Scope QA (Essam) و Scoping NetAudit  [PCI_Recording_Scope_QA_Essam، PCI_Recording_Scoping_NetAudit]
+- ✅ **Scoping QA**: سؤال وجواب بين الـ Assessor والـ Client على الـ Scope: هل فيه أي System خارج الـ Scope؟ ليه؟ إزاي اتأكدت؟
+- ✅ **Scoping via Network Audit**: الـ Assessor بيعمل Network Audit (Traceroute، Port scan من Out-of-Scope إلى CDE) عشان يتأكد إن الـ Segmentation شغال.
+- ✅ **Evidence للـ Scoping**: Network Diagram + Firewall rules + Test results.
+
+## S25 — SAQ vs ROC و Volume Tiers و Validated Apps  [PCI_Recording_SAQ_vs_ROC_Volume_Tiers_Segmentation_Test_Environment_Validated_Apps_Card_Data_Matrix]
+- ✅ **ROC (Report on Compliance)**: تقرير كامل بيعمله QSA، لازم للـ Merchants/Banks الكبار (Level 1).
+- ✅ **SAQ (Self-Assessment Questionnaire)**: استبيان بيعمله الـ Merchant بنفسه، للـ Merchants الصغيرين (Level 3/4) ⚠ (حسب Visa/MC Levels).
+- المحاضر قال: "الـ ROC بيتكتب كامل، الـ SAQ أصغر بكتير وفيه الـ Requirements اللي ينفع تطبق على الـ Merchant".
+- ✅ **Volume Tiers** (حسب عدد الـ Transactions سنوياً): Level 1 (> 6 مليون)، Level 2 (1–6 مليون)، Level 3 (20,000–1 مليون E-com)، Level 4 (< 20,000) ⚠ (أرقام Visa المعروفة، محتاجة تأكيد).
+- ✅ **Validated Apps (PA-DSS)**: البرامج اللي متعتمدة من PCI (زي POS applications) بتتعامل مع الـ Card data؛ استخدام برنامج Validated بيقلل المخاطر.
+- ✅ **Test Environment**: الـ Test Environment مش في الـ Scope لو مفيهوش Live Card Data (Dummy Data)؛ لو فيه Live Data → في الـ Scope.
+- المحاضر قال: "التست انفايرمنت لو فيها داتا حقيقية، تبقى زي البرودكشن في الـ Scope".
+- ✅ **Card Data Matrix**: جدول بيحدد الـ Data Elements (PAN، CVV، Expiry، Name) ومكانها ومدة التخزين.
+- ✅ **Business Process Changes**: أي تغيير في الـ Business Process لازم يتراجع إذا أثر على الـ Scope.
+
+## S26 — Switch Dependencies و Ledger و Debit/Credit و Emergency Contacts  [PCI_Recording_Switch_Dependencies_Ledger_Debit_Credit_Emergency_Contacts_Interview_Questions]
+- ✅ **Switch Dependencies Map**: الـ Switch بيعتمد على: HSM (للـ PIN)، Core Banking (للـ Balance)، CMS (للـ Card Status)، Fraud System (للـ Monitoring)، Network (Visa/MC/Meeza)، Reconciliation.
+- ✅ **Ledger Interface**: الـ Interface اللي بيربط الـ Switch بالـ Core Banking (الـ General Ledger) عشان يسجل الـ Debit/Credit.
+- ✅ **Debit vs Credit Card**: الـ Debit بيخصم من الحساب الجاري؛ الـ Credit بيخصم من الـ Credit Limit. الـ Authorization بيتحقق من النوع.
+- ✅ **Emergency Contacts**: لازم يكون فيه قايمة **Emergency Contacts** (أرقام الطوارئ للـ Vendors والـ Network والـ Management) محدثة ومتوقعة.
+- ✅ **Interview Questions** (المحاضر ذكر أسئلة نموذجية):
+  - إيه الـ Systems اللي بتعالج الـ Card Data؟
+  - مين مسؤول عن الـ Switch؟
+  - إزاي بتعمل Authentication للـ Admins؟
+  - إزاي بيتعمل الـ Logging؟
+  - إزاي بتتعامل مع Incidents؟
+- ✅ **Authentication للـ Switch Admin**: MFA مطلوب (R08).
+
+## S27 — Scoping الـ Tokenization و TPSP و Inventory و Quarterly Scans  [PCI_Recording_Tokenization_Masking_TPSP_Scope_Inventory_Quarterly_Scans]
+- ✅ **Tokenization Scope**: لو الـ Token Vault بيخزن الـ PAN → الـ Vault في الـ Scope؛ الـ Systems اللي بتستخدم الـ Token بس (مش بتعرف الـ PAN) → Out-of-Scope لو الـ Tokenization صح.
+- ✅ **TPSP (Third-Party Service Provider)**: كل TPSP بيعالج Card Data → Scope، ولازم يكون عنده AOC.
+- ✅ **Inventory**: كل الـ Systems في الـ Scope لازم يتسجلوا في Inventory مع الـ Owner، والـ Function، والـ Location.
+- ✅ **Quarterly Scans**: Internal Scan و External ASV Scan كل Quarter (11.3).
+- المحاضر قال: "الـ Tokenization بيقلل الـ Scope بشكل كبير لو اتعمل صح".
+
+## S28 — TPSP Hosting و AOC و Log Retention و NTP Review  [PCI_Recording_TPSP_Hosting_AOC_LogRetention_NTP_Review]
+- ✅ **TPSP Hosting**: لو الـ Entity بتستخدم Hosting Provider، لازم يكون عنده AOC (PCI DSS compliant) وبيتراجع كل سنة.
+- ✅ **Log Retention**: 12 شهر (3 شهور online) — ولازم الـ TPSP يلتزم بيه بالعقد.
+- ✅ **NTP Review**: الـ Assessor بيتحقق إن كل الـ Systems (عند الـ TPSP وعند الـ Entity) متزامنة على Time Server موثوق.
+
+## S29 — Technical Segmentation و Host Firewall و Compensating Control للـ Segmentation  [PCI_Recording_Technical_Segmentation_HostFirewall_Compensating_SupportingSystems]
+- ✅ **Segmentation بالـ Host Firewall**: لو الـ Systems على نفس الـ VLAN/Subnet، ممكن يتعمل **Host-based Firewall** على كل Server (زي iptables أو Windows Firewall) عشان يعزل بينهم.
+- ✅ **Virtual Firewall** (زي NSX أو Virtual Appliance): بيعمل Segmentation على مستوى الـ Hypervisor.
+- المحاضر قال إن ده **Compensating Control** لو الـ Segmentation الفيزيقي أو الـ VLAN مش متاح: لازم يتوثق، ويتعمل له Testing، ويتراجع.
+- ✅ **Segmentation مش Requirement مباشر**: المحاضر قال: "Segmentation مش Mandatory في PCI، بس **بيقلل الـ Scope** لو اتعمل صح ويتثبت بالـ Pentest". ⚠ ده تفسير المحاضر؛ المعيار بيقول إن لو عملت Segmentation لازم تتعمل له Pentest (11.4.5).
+- ✅ **Supporting Systems**: أنظمة زي Active Directory وDNS وNTP وBackup — لو بتخدم الـ CDE، بتدخل في الـ Scope (حتى لو ما بتخزنش PAN).
+- ✅ **Technical Controls بين Out-of-Scope و CDE**: Firewall، ACL، Jump Server، Host Firewall — ولازم يتثبت إنهم شغالين بـ Pentest.
+
+## S30 — Unix و Databases و Network Devices (12 Requirement Assessment Flow)  [PCI_Recording_Unix_Databases_NetworkDevices_12Req_Assessment_Flow]
+- ✅ **أنواع Unix**: AIX (IBM)، HP-UX (HP)، Solaris (Oracle)، وLinux distros (RedHat، Ubuntu، SUSE، Fedora) — ⚠ المحاضر قال إن Linux بيتعامل معاه كـ Unix family.
+- ✅ **HP NonStop**: أنظمة Fault-tolerant بتتشغل 24/7 من غير Restart، مستخدمة في الـ Critical systems (زي Core Banking في بعض البنوك).
+- ✅ **AS/400 (IBM i)**: نظام Legacy مستخدم في بعض البنوك؛ لازم يتعمله Assessment مخصص.
+- ✅ **z/OS (IBM Mainframe)**: نظام Mainframe مستخدم في بعض البنوك الكبيرة.
+- ✅ **Databases**: Oracle، MS SQL Server، PostgreSQL، MySQL، MongoDB، DB2، Cassandra ⚠ (المحاضر ذكر أسماء بتكرار).
+- ✅ **Network Devices**: Cisco، Juniper، Fortinet، Palo Alto، Checkpoint، Huawei، Aruba ⚠ (المحاضر ذكر).
+- المحاضر شرح **Assessment Flow**: لكل System: (1) Hardening Standard، (2) Patching، (3) Authentication، (4) Authorization، (5) Logging، (6) Encryption، (7) Backup، (8) Network segmentation، (9) Vulnerability scan، (10) Documentation، (11) Change control، (12) Incident response.
+- ✅ **Oracle DB**: الـ Assessor بيشوف Users، Roles، Profiles، Audit settings، Encryption (TDE)، Password policy.
+- ✅ **Windows/Linux**: Hardening، Audit policy، Local users، Services، Patches.
+
+## S31 — CDE Access Spoofing و DataFlow Rules و Central Bank Vendor Selection (من التسجيلات المتنوعة)  [PCI_Recording_CDEAccess_Spoofing، PCI_Recording_DataFlow_Rules، PCI_Recording_CentralBank_Vendor_Selection_KickOff_Agenda_Walkthrough_Order]
+- ✅ **CDE Access Spoofing**: لو حد بيحاول يعمل Spoof للـ IP اللي مسموح بيه يدخل الـ CDE → لازم Anti-spoofing (1.4.3).
+- ✅ **Data Flow Rules**: كل Data Flow لازم يتوثق من المصدر للوجهة، والـ Rules بتحدد: أي Source مسموح، أي Destination، أي Port، أي Protocol.
+- ✅ **Central Bank Vendor Selection**: البنك المركزي بيختار Vendor للـ Assessment أو الـ Processing؛ الـ Kick-off meeting بيتعمل فيه Agenda: Scope، Timeline، Team، Deliverables.
+- ✅ **Walkthrough**: الـ Assessor بيعمل Walkthrough للـ Process من الـ Start للـ End مع الـ Client.
+- ✅ **Order of Assessment**: Network → System → Database → Application → Physical → Process.
+
+## S32 — OS Versions و Java (تفاصيل تقنية)  [PCI_Recording_OS_Windows_Linux_Versions_Java_Assessment]
+- ✅ الـ Assessor لازم يعرف **Version والـ Patch Level** لكل OS وDatabase وApplication وJava وغيرها — لأن الـ Vulnerability Database بيعتمد على الـ Version.
+- ✅ **Java**: لازم يبقى Version مدعوم (Supported) وفيه Security Patches؛ Java 8 Update القديم أو Java 6 ممنوع.
+- ✅ **End-of-Life (EOL)**: أي Version خرجت من الـ Support → Risk Acceptance أو Upgrade.
