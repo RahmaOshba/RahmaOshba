@@ -38,3 +38,9 @@
 ## تحديث — Req6 (جزئي)
 - اتقرأ: Req6_Start ✅، Req6_Environments ✅، AppOwner_WAF ✅، Req6_Vuln_Risk ✅ → R06_SecureDev.md (جزئي، مكتوب)
 - لسه: Req6_Secure_Dev_Training_Review، Req6_WAF_Learning_Superseded_PaymentScripts_Change، Authenticated_vs_Unauth_Scans_Pentest_ASV_Invalid_Scan، Pentest_Methodology_ServiceProvider_Frequency_ChangeDetection_Tamper، PaymentPage_Inventory_Security_Policy_AUP_CISO_TRA (جروب الكروت)، Req6_Changes_Manual_vs_Auto_Review (جروب Assessment)
+
+## تحديث — Req7 و Req8 و Req10 (جزئي)
+- Req7: LeastPrivilege ✅، SSO_LDAP ✅ → R07_LeastPrivilege.md ✅
+- Req8: UniqueID ✅، PasswordHistory ✅، Session_Idle ✅ → R08_Identity.md ✅ (جزئي؛ ناقص Authentication_Audit_Services جزئياً في R10)
+- Req10: AuditLogs_Enabled ✅، NTP ✅، Authentication_Audit_Checklist ✅ (جزء) → R10_Logging.md (جزئي)
+- لسه: AuditLog_Details_Protection_IntegrityMonitoring_DailyReview، Requirements_5_to_12_Overview_Log_Review_Shifts_Scans_Background_Checks، Logs_NoCredentials_8.6.3_TRA_Passwords_Physical_Scope، Req8 Authentication_Audit_Services (باقي الجزء)، Req6 باقي، Req9 (Archive_Room، Media_Backup)، Req12 (ChangeMgmt، SecurityAwareness)
