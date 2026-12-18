@@ -20,3 +20,11 @@
 ## ملاحظات مؤجلة (تتكتب في ملفاتها لما نوصلها)
 - Patching_Cloud_Physical (Req1 group) → مفيهوش الكتابة بعد: Patch frequency (6.3.3)، Cloud shared responsibility، MFA certification، Segmentation test frequency (11.4.5) → R06 + R08 + R11 + S
 - Req1 group اتقرت كلها، والملخص بتاعها في R01 (Part1) + R11 + R09 + S
+
+## Req3 group — اتقرأ: Intro ✅، SAD ✅ → R03_StoredData.md (جزء أول مكتوب)
+- لسه ما اتقرأش: Req3_CryptoPeriod، Req3_Cryptography_Keys_Lifecycle_Courier_Encryption، Req3_GoldenRule_PVV، Req3_KeyMgmt_BitLocker، Req3_KeySharing، Req3_Masking_Encryption
+- ومرتبط بالـ Req3 (بيتقرأ مع مجموعته): Req3_KeyComponents_HSM (في جروب الكروت)، Req3_4_PAN_Masking_Assessment_Reporting (في S)، Req3_Golden...
+
+## تحديث — Req3 group
+- اتقرت كلها: Intro ✅، SAD ✅، Masking_Encryption ✅، Cryptography_Keys_Lifecycle ✅ (جزء منها)، GoldenRule_PVV ✅، KeyMgmt_BitLocker ✅ (جزء)، KeySharing ✅، CryptoPeriod ✅ → R03_StoredData.md (مكتوب)
+- ⚠ Cryptography_Keys_Lifecycle اتقرأ لحد آخر حاجة (انتهى عند Requirement 4)، ومحتاج يتراجع تاني كله عشان ما فاتش جزء.
