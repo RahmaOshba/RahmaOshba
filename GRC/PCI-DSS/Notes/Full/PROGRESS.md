@@ -13,3 +13,10 @@
 
 ## تسجيلات اتقرت (القائمة الكاملة للتتبع)
 - Req1 group: Network_Req1 ✅، Req1_Architecture ✅، NSC_DenyAll_Wireless ✅، DualIP ✅، DualHomed_BYOD ✅، NetFlow_Approaches ✅، Segmentation_PentestVLAN ✅، POI_Training ✅ (→ R09)، Patching_Cloud_Physical ✅ (→ R06/R08/R11/S)، Tracing_Files_MIS ✅ (→ S)، WirelessInventory_InternalScans ✅ (→ R11)
+
+## تسجيلات Req2 group (8 ملفات) — اتقرت كلها
+- Req2_Complete ✅، Hardening_Audit ✅، InsecureServices ✅، CIS_Benchmarks ✅، Cisco_DefaultAccounts ✅، DoS_ConfigReview ✅، RemoteMFA ✅، Auditor_Req2 ✅ → R02_SecureConfig.md (مكتوب)
+
+## ملاحظات مؤجلة (تتكتب في ملفاتها لما نوصلها)
+- Patching_Cloud_Physical (Req1 group) → مفيهوش الكتابة بعد: Patch frequency (6.3.3)، Cloud shared responsibility، MFA certification، Segmentation test frequency (11.4.5) → R06 + R08 + R11 + S
+- Req1 group اتقرت كلها، والملخص بتاعها في R01 (Part1) + R11 + R09 + S
