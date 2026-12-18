@@ -28,3 +28,9 @@
 ## تحديث — Req3 group
 - اتقرت كلها: Intro ✅، SAD ✅، Masking_Encryption ✅، Cryptography_Keys_Lifecycle ✅ (جزء منها)، GoldenRule_PVV ✅، KeyMgmt_BitLocker ✅ (جزء)، KeySharing ✅، CryptoPeriod ✅ → R03_StoredData.md (مكتوب)
 - ⚠ Cryptography_Keys_Lifecycle اتقرأ لحد آخر حاجة (انتهى عند Requirement 4)، ومحتاج يتراجع تاني كله عشان ما فاتش جزء.
+
+## تحديث — Req4 و Req5
+- Req4: Policy_TLS ✅، Algorithms ✅، StrongCrypto ✅، CertLifecycle ✅، Req4to12_Overview ✅ (جزء مهم — الباقي من الـ Overview لازم يتكتب في R05-R12 لما نوصلها)، Req4End_Req5Start ✅ → R04_Transmission.md ✅
+- Req5: ZeroDay_NotAtRisk ✅، Req5End_AuditLogs_SIEM_Antiphishing ✅ (جزء) → R05_Malware.md ✅
+- ⚠ Req4to12_Overview: الجزء الذي بعد Req 5 (Req6-12 شرح المحاضر) مكتوب في المجموعة ولازم يتسحب في R06-R12.
+- ⚠ Req4-7 Combined (120 KB) ومن غير مراجعة لأن كل ملف منه موجود فردياً.
