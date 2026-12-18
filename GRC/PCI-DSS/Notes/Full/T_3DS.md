@@ -219,3 +219,115 @@
 - ✅ **الـ Issuer بيتأكد من**: إن الـ PAN صحيح (Valid)، إن الكارت Fund available، وإن الـ CVV صحيح (CVV بيتحقق في الـ Authorization، مش في الـ Authentication).
 - المحاضر قال: الـ **CVV مش بيتخزن** بعد الـ Authorization (زي SAD في R03).
 - ✅ الـ **Approval** بيتبعت بالترتيب العكسي: Issuer → Scheme → Acquirer → PG → Merchant.
+
+## 27 — الفصل بين الـ Authentication و الـ Authorization (Part9)
+- المحاضر أكد: **Authentication (3DS)** و**Authorization (الدفع)** عمليتين منفصلتين:
+  - **Authentication**: بيتأكد إن اللي بيدفع هو صاحب الكارت (3DS Server ↔ DS ↔ ACS). بيتحكم فيه **الـ Risk Rules** (مثال: أي مبلغ فوق حد معين → OTP إجباري؛ أي ترانزاكشن من ميرشنت/لوكيشن معين → OTP).
+  - **Authorization**: بيتأكد إن الكارت **معاه رصيد** (Funds available)، وإن الـ PAN والـ CVV صح، وبيتم الخصم. بيتم عبر Acquirer ↔ Scheme ↔ Issuer.
+- المحاضر قال إن الخطوتين بيحصلوا في **ثواني** (5–10 ثواني)، واليوزر مش بيلاحظ الفرق.
+- ✅ الـ **Authentication** مش بيتأكد من الرصيد؛ ده بيتعمل في الـ Authorization.
+- ✅ الـ **Authorization** بيتعمل بعد Authentication ناجح (أو Frictionless).
+
+## 28 — الـ Payment Gateway والـ Merchant (Part9)
+- المحاضر شرح إن الـ **Payment Gateway** هو "البوابة" اللي بتوصل الميرشنت بالـ Acquirer/Scheme/Issuer. المحاضر ذكر إن الميرشنت ممكن يقبل كروت من **أكتر من بنك**، وكل بنك له Rules مختلفة.
+- ✅ الـ **Settlement** بيحصل بعد الـ Authorization، بين الـ Acquirer والـ Issuer عن طريق الـ Scheme (بيتم التسوية بالفلوس).
+- ⚠ المحاضر قال إن الـ Thresholds (زي 5000 أو 10000 جنيه) مثال، مش قيمة ثابتة.
+
+## 29 — ملخص الـ 3DS كامل (تعريف مختصر للامتحان)
+- **3DS** = بروتوكول Authentication للـ E-commerce يتعمل **قبل** الـ Authorization.
+- **الـ Components**: 3DS Client، 3DS Server، DS (Scheme)، ACS (Issuer).
+- **الـ Flow**: AReq → DS → ACS → ARes (Frictionless أو Challenge) → CReq/CRes (OTP) → RReq/RRes → Authorization.
+- **الـ Result**: Y (نجح) / N (فشل) / U (ما قدرش يتحقق) / A (لسه بيتعمل) / R (رفض).
+- **الـ Authorization**: Acquirer → Scheme → Issuer (فحص الرصيد والـ PAN والـ CVV).
+- **الـ Risk**: بيتحسب من Device، Location، Velocity، Merchant، Amount، History.
+
+## 30 — Challenge: Timeout و URL و OTP (Part10 + Part11)
+- ✅ **Timeout للـ Challenge**: الـ URL بيتعمله **Expiry** (المحاضر مثال 30 ثانية). لو اليوزر اتأخر → الـ Session بتقفل، ولازم يبدأ من الأول.
+- ✅ **Retry**: لو حصل Timeout، الـ Retry بيبدأ **Authentication Request جديد** (مش بيكمل من نفس النقطة). المحاضر: "هتعيد الـ 4 خطوات من الأول، مش 2".
+- ✅ **URL Uniqueness**: كل Challenge URL **Unique** ومرتبط بـ Transaction واحدة. لو اتفتح مرة واحدة أو انتهى وقته، ما ينفعش يتعاد.
+- ✅ **OTP Uniqueness**: الـ OTP **صالح لمدة قصيرة** (30 ثانية) وبيتربط بالـ URL الخاص بيه. ما ينفعش يستخدم على URL تاني.
+- المحاضر قال: **OTP ممكن يتكرر** في نفس الوقت لتعامل مختلف، لكنه مربوط بالـ Transaction الخاصة بيه، فمفيش مشكلة أمنية لو اتكرر لكن مش على نفس الـ URL.
+- ✅ **OTP في الـ Logs**: الـ OTP بيتسجل كـ Clear text في بعض اللوجز (المحاضر شاف ده في الـ ACS Logs)؛ ده **Finding** لأن الـ OTP لازم يتعامل معاه كـ Sensitive Authentication Data (SAD) وما يتخزنش.
+- ✅ **Audit Findings** (المحاضر ذكر المتوقع): الـ Logs فيها OTP كلير، الـ Timeout مش متعمل له Handling، الـ URL مش Unique، الـ Keys مش في HSM.
+
+## 31 — الـ Fraud و الـ Frictionless (Part10)
+- المحاضر قال إن الـ 3DS **بيقلل** الـ Fraud لكن **مش بيلغيه**؛ الـ Frictionless ممكن يتسرق لو الموبايل والباسورد اتسرقوا.
+- المحاضر سأل: "هل الـ Fraud موجود بعد الـ 3DS؟" الإجابة: نعم، والـ 3DS بيقلل المخاطر بس.
+- ✅ **Fraud Monitoring** مستمر هو جزء من الـ Process.
+- المحاضر رسم الـ **Ecosystem Diagram**: Merchant (3DS Server) → DS → ACS (Issuer) → Authentication → Authorization (Acquirer → Scheme → Issuer) → Payment Gateway (المحاضر ذكره كخطوة ناقصة).
+
+## 32 — VPN و Tunnel Encryption و HSM Keys (Part11)
+- ✅ الـ **VPN Tunnel** بين الـ 3DS Server والـ DS لازم يتشفر (IPsec أو TLS).
+- ✅ الـ **Keys** (زي Signing Keys، Encryption Keys) لازم تتخزن في **HSM** وتتحكم بـ Key Management (زي R03).
+- ✅ الـ **Audit**: لازم يتعمل Audit دوري على الـ 3DS Components، والـ Findings تتوثق.
+
+## 33 — VPN و Encryption بين الـ 3DS Components (Part11 تكملة)
+- ✅ الـ **VPN Tunnel** (Private Network) بين الـ Merchant/Service Provider والـ DS أو الـ Scheme: بيعمل **Encryption** للـ Traffic ومش Exposed للإنترنت.
+- المحاضر قال: الـ API (Public API) بيكشف بس الحاجات المطلوبة، مش كل الـ Application.
+- ✅ **Tunnel Configuration Review**: لازم يتراجع:
+  - **IKE Version** (IKEv1 أو IKEv2 — IKEv2 أحسن وأحدث).
+  - **Diffie-Hellman Group**: لازم تكون Group قوية (Group 14+؛ Group 1 و2 و5 ضعيفين) ⚠ (معرفة عامة للتوضيح).
+  - **Hashing**: SHA-1 أو MD5 ممنوعين؛ لازم SHA-256+.
+  - **Encryption**: AES مش 3DES.
+- ✅ **Keys في الـ DS**: المفاتيح (Scheme Keys / DS Keys) لازم تتخزن بشكل آمن ويتراجع Key Management.
+
+## 34 — الـ 3DS SDK و Device Information (Part12)
+- ✅ الـ **3DS SDK** بيتحط جوه تطبيق الموبايل، وبيعمل **Segregation** عن باقي الـ App؛ يعني التطبيق الرئيسي ما يقدرش يقرا أو يعدّل داتا الـ SDK.
+- ✅ الـ **Device Information** بتتبعت بـ **Encryption** من الـ SDK للـ DS/ACS؛ الـ 3DS Server **ما يعملش Log أو Store** للـ Device Info.
+- ✅ **Storage Permissions** (من الـ PCI 3DS Data Matrix):
+  - **Device Information**: مسموح تتبعت، **مش مسموح تتخزن** على الـ 3DS Server.
+  - **Public Keys**: مسموح تتخزن في **HSM** أو مكان محمي، مش على الـ ACS نفسه.
+  - **Challenge Information** (Challenge Data): مسموح تتخزن على الـ ACS (لأنه اللي بيعملها).
+  - **3DS Request URL**: حساس، ممنوع يتخزن.
+- ✅ **PCI 3DS Data Matrix**: جدول PCI بيحدد لكل Data Element: هل Sensitive؟ مسموح تتخزن؟ فين؟ مين يشوفها؟ — ده المرجع الأساسي للـ Assessor.
+- ✅ **Sandbox**: الـ SDK بيتشغل في Sandbox (بيئة معزولة) على الموبايل عشان ما يتأثرش بالتطبيقات التانية.
+- ✅ **Permissions للـ App**: التطبيق يطلب بس الـ Permissions اللي محتاجها.
+- المحاضر قال: "لو ACS عنده Public Key مخزن = مشكلة؛ لازم يبقى في HSM".
+
+## 35 — ملخص Storage Rules للـ 3DS
+| Data | مسموح يتبعت؟ | مسموح يتخزن؟ | فين؟ |
+|---|---|---|---|
+| Device Info | ✅ | ❌ (على 3DS Server) | — |
+| Public Keys | ✅ | ✅ (لكن محمي) | HSM |
+| Challenge Info | ✅ | ✅ | ACS |
+| 3DS Request URL | ✅ | ❌ | — |
+| OTP | ✅ | ❌ (SAD) | — |
+
+## 36 — التشفير أثناء النقل (In-transit) و TLS (Part13)
+- ✅ الـ Communication بين الـ 3DS Server والـ DS، والـ DS والـ ACS، والـ 3DS Client والـ Server: كلهم **HTTPS** (TLS).
+- ✅ **TLS Versions**: TLS 1.2 **أدنى** مقبول، ويفضل **TLS 1.3**. الـ TLS 1.0 و1.1 و**SSL** ممنوعين (Obsolete).
+- المحاضر شرح إن **TLS 1.2 = Cipher Suite (حزمة تشفير)**: مثال AES-GCM للتشفير، و SHA-256 للـ Hash.
+- ✅ **Cipher Suites** لازم تكون قوية (AES-GCM أو ChaCha20-Poly1305)؛ ممنوع RC4، 3DES، CBC مع SHA-1.
+- ✅ لو فيه Cipher Suite ضعيفة → **Integrity و Authenticity و Confidentiality** كلهم بيتأثروا.
+- ✅ **Key Separation**: الـ Keys بتاعت الـ DS لازم تبقى **منفصلة** عن الـ Keys بتاعت الـ BIN Processing (مش نفس الـ Key لكل حاجة).
+- ✅ **Public / Private Keys**: بتتستخدم بين الـ DS والـ ACS، وبتتخزن في **HSM**.
+
+## 37 — Architecture و الـ Scope (Part13)
+- المحاضر قال: الـ Scope بيتحدد **بالـ Components اللي عندك** (ACS أو DS أو 3DS Server) وإيه اللي بيعالج Card Data.
+- المحاضر قال: الـ **Service Provider** ممكن يكون عنده الـ DS والـ ACS في نفس الـ Infrastructure، والـ Scope بيكبر بالتبعية.
+- ✅ الـ **DS** عادة بيكون عند الـ Scheme (Visa/MC)؛ الـ **ACS** عند الـ Issuer أو Service Provider.
+- المحاضر قال: "كونسبت واحد، التطبيق ممكن يختلف".
+- ⚠ المحاضر قال إن الـ 3DS Server ممكن يكون في Cloud (لو الـ Service Provider Cloud) — ده بيتعامل مع Cloud Responsibility (R12.8).
+
+## 38 — Settlement (Part13)
+- ✅ الـ Settlement جزء من الـ Flow ودخل في الـ Scope لو بيعالج Card Data.
+- ✅ الـ Settlement File لازم يتشفر (زي Requirement 4) لو بيتبعت برا.
+
+## 39 — ملاحظات Assessment
+- ✅ الـ Assessor بيتأكد من: TLS version، Cipher suites، Key management، Network segmentation بين الـ 3DS Components، VPN Config، Logs، OTP handling، Storage per Data Matrix.
+
+## 40 — خلاصة السبورات (3DS Whiteboard Photos)  [PCI_3DS_Whiteboard_Photos_Transcription]
+- **Domains**: 3 Domain Security (Acquirer / Interoperability / Issuer).
+- **Components** على السبورة: 3DS Client، 3DS Server (Merchant)، DS Server (Scheme)، ACS Server (Issuer)، SP (Service Provider)، PGW (Payment Gateway).
+- **Risk Inputs** (في الصورة): Location، Merchant، Currency، Amount، Card، Device، Trx info.
+- **Frictionless vs OTP** (على الخط): Frictionless = No OTP؛ Auth OTP = Challenge.
+- **PReq / PRes** (Preparation Request / Response): بيحصل بين 3DS Server و DS عشان يعرف الـ Card Range status.
+- **Load Balancing**: F5 LTM (موزع أحمال) فوق مجموعة سيرفرات.
+- **AReq / ARes**: Authentication Request/Response؛ ARes ممكن يكون: No OTP، Need OTP، Rejected.
+- **CReq / CRes + SMS**: الـ ACS Engine بيبعت الـ OTP عن طريق SMS Server، ومعاه URL للـ Challenge.
+- **Authorization**: فحص ① Funds و② CVV (مع PAN و Expiry)، بيتعدى على Acquirer → Scheme → Issuer.
+- **Threshold على السبورة**: "5K → OTP" (أي مبلغ فوق 5 آلاف = OTP) ⚠ (مثال المحاضر).
+- ⚠ بعض الكلمات في الصور مش واضحة (مثل RAE، CNP، AVB) ومتعلم عليها.
+
+## 41 — ملخص الـ 3DS في جملة واحدة للمراجعة
+الـ 3DS = Authentication للـ E-commerce قبل الـ Authorization؛ الريكوست بيروح 3DS Server → DS → ACS؛ الـ ACS بيقرر Frictionless أو OTP بناءً على الـ Risk؛ النتيجة (Y/N/U/A/R) بتتبعت للـ PG؛ بعدين الـ Authorization بيتعمل منفصل (Funds + CVV)؛ والـ Keys في HSM، والـ OTP ما يتخزنش، والـ Logs ما تتسجلش فيها الـ OTP.
