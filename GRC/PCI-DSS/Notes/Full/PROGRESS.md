@@ -44,3 +44,7 @@
 - Req8: UniqueID ✅، PasswordHistory ✅، Session_Idle ✅ → R08_Identity.md ✅ (جزئي؛ ناقص Authentication_Audit_Services جزئياً في R10)
 - Req10: AuditLogs_Enabled ✅، NTP ✅، Authentication_Audit_Checklist ✅ (جزء) → R10_Logging.md (جزئي)
 - لسه: AuditLog_Details_Protection_IntegrityMonitoring_DailyReview، Requirements_5_to_12_Overview_Log_Review_Shifts_Scans_Background_Checks، Logs_NoCredentials_8.6.3_TRA_Passwords_Physical_Scope، Req8 Authentication_Audit_Services (باقي الجزء)، Req6 باقي، Req9 (Archive_Room، Media_Backup)، Req12 (ChangeMgmt، SecurityAwareness)
+
+## تحديث — Req9 و Req12 (جزئي)
+- Req9: POI ✅، Archive_Room ✅، Media_Backup ✅ → R09_PhysicalAndPOI.md (مكتوب، معاد كتابته بالكامل)
+- Req12: ChangeMgmt ✅ (جزء)، SecurityAwareness ✅ (جزء) → R12_PoliciesAndAwareness.md (مكتوب، جزئي)
