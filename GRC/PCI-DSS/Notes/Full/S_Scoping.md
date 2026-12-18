@@ -350,3 +350,12 @@
 - ✅ الـ Assessor لازم يعرف **Version والـ Patch Level** لكل OS وDatabase وApplication وJava وغيرها — لأن الـ Vulnerability Database بيعتمد على الـ Version.
 - ✅ **Java**: لازم يبقى Version مدعوم (Supported) وفيه Security Patches؛ Java 8 Update القديم أو Java 6 ممنوع.
 - ✅ **End-of-Life (EOL)**: أي Version خرجت من الـ Support → Risk Acceptance أو Upgrade.
+
+## S33 — ملحق: CDE Access Spoofing، Data Flow Rules، Central Bank Vendor Selection، Consecutive Years، Scoping NetAudit  [تسجيلات متنوعة]
+- ✅ **CDE Access Spoofing**: الوصول للـ CDE لازم يكون **Restricted** للـ Components المصرح لها بالـ Public Access؛ الـ CMS مش مسموح يتوصله من الـ Laptop مباشرة، لازم يبقى عن طريق **Jump Server** أو **Gateway** مصرح بيه.
+- ✅ **Anti-spoofing (1.4.3)**: الـ IP Spoofing لازم يتمنع على الـ Perimeter.
+- ✅ **Data Flow Rules**: كل Data Flow لازم يتوثق (من أين، إلى أين، أي بروتوكول، أي Port، وكم مرة). الـ Data Flow Diagram ملزم بـ Requirement 1.2.4 مش بس الـ Network Diagram.
+- ✅ **Central Bank Vendor Selection**: البنك المركزي (CBE) ممكن يطلب التعاقد مع QSA معتمد، وبتتعمل Kick-off meeting بـ Agenda (Scope، Timeline، Evidence، Team).
+- ✅ **Consecutive Years Rule**: المحاضر قال إن الـ QSA يحدد عدد السنين المتتالية (Consecutive Years) اللي اشتغل فيها مع نفس الـ Entity، وده ممكن يكون مطلوب للـ Independence (بعد عدد معين لازم يتغير).
+- ✅ **Scoping NetAudit**: Network audit (فحص الشبكة) بيتعمل عشان يتأكد إن النتورك دياجرام مطابق للـ Reality، والـ Asset Inventory مطابق، والـ Owners معروفين.
+- ✅ **Interview Plan لـ Network**: الـ Assessor بيسأل: هل عندك Network Diagram؟ هل هو Approved؟ هل هو Updated؟ هل هو مطابق للـ Expiry؟
