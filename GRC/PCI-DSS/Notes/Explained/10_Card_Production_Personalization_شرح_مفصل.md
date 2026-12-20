@@ -464,3 +464,55 @@
 3. مكان الـ **Shipping & Delivery** (داخل ولا على الحدود)؟
 4. الـ **Exchange** الآمن بين الـ Manufacturing والـ Personalization: إزاي بيتم؟
 5. نسبة الـ **PIN mailer** اللي لسه شغال وإزاي التفعيل بيتم.
+
+---
+
+## الجزء 14 — نسخة من السبورة (تفريغ الصور)
+
+> ملحوظة: التفريغ ده من صور السبورة نفسها. أي كلمة مش واضحة في الخط معلمة بـ ⚠.
+
+### السبورة الأولى: مكونات الكارت، والتصنيع، والـ Personalization
+**Card components:**
+1. PVC → card
+2. EMV chip
+3. Magnetic stripe
+4. Hologram
+5. Payment brand logo
+
+**Card Manufacturing:**
+1. Card design → (pre-press)
+2. Printing → (sheets)
+3. Lamination
+4. Punching
+5. Chip embedding
+6. Quality card (رسم شبكة لكروت على شيت)
+
+**Personalization:**
+- Card personalization
+- PIN personalization
+- PIN mailing
+- Card mailing
+
+### السبورة الثانية: الـ Rooms (المانيفاكتشر)
+- **Rooms**
+1. Reception ← (مدخل)
+2. **HSM: Manufacture**
+   - Pre-press → card design
+   - Destruction room
+   - Vault
+   - Shipping & delivery
+   - Work in progress room
+- **Each room → Mantrap** (السهم بيعني إن كل روم ليه mantrap ⚠ محتاج تأكيد)
+- **Security Control Room** (SCR)
+
+### السبورة الثالثة: الـ Rooms (البيرسوناليزيشن)
+**Card personalization:**
+1. Reception
+2. **HSM**
+   - Server room → encrypted, firewalls, SFTP ⚠ (SFTP محتاج تأكيد)
+   - PIN printing room ⚠ (فيه رسم صندوقين)
+- **SCR** (Security Control Room)
+
+### ⚠ نقط الخط المش واضحة
+- سهم "each room → Mantrap" ممكن يكون معناه إن كل روم جوه الـ HSM محتاج mantrap، ولا الـ mantrap على باب الـ HSM بس (الجزء 12 قال الأولى).
+- الصندوقين في الـ PIN printing room، المعنى مش واضح.
