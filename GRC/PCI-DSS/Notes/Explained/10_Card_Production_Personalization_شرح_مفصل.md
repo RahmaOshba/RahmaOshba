@@ -1004,3 +1004,40 @@
 ### 4. نقط مفتوحة
 1. الباب بتاع العربية: هل بيدخل ضمن الـ interlock ولا لأ؟
 2. الـ "exchange slot": هل بيتقفل أوتوماتيك لما الباب يتفتح؟
+
+---
+
+## الجزء 28 — مخطط الـ Facility (Floor Plan) من الشاشة
+
+> ملحوظة: التفريغ ده من صورة لشاشة المحاضرة (عنوان الشريحة: PCI Card Production). الأسماء المكتوبة واضحة، والتفاصيل الصغيرة معلمة بـ ⚠.
+
+### 1. التقسيم العام
+- ✅ المخطط مقسوم نصين: **Manufacturing** (شمال) و**Personalization** (يمين)، والفاصل بينهم **Vault** ممر وسط.
+- ✅ **الممر الوسط** (Vault / drive-through) فيه صورة عربية، وده **ممر العربيات** (Vehicle passage) اللي بيدخل منه الـ shipping.
+
+### 2. الـ Manufacturing (الشمال)
+- ✅ **Pre-Press** (فوق شمال).
+- ✅ **Work In Progress** (فوق، جنب الـ vault).
+- ✅ **Shipping and Receiving** (صغير، فوق جنب الـ vault).
+- ✅ **Vault** (منطقة رمادية في النص شمال).
+- ✅ **Manufacturing rooms** (المساحة الكبيرة في الوسط تحت).
+- ✅ **Reception** (تحت، في الوسط).
+- ✅ **Security Control** (تحت شمال، جنب الـ reception). ده بيأكد إن **الـ SCR برّه، جنب الـ reception** (تصحيح الجزء 24).
+
+### 3. الـ Personalization (اليمين)
+- ✅ **Shipping and Receiving** (فوق).
+- ✅ **PIN Production** و**Destruction** (وسط، جنب بعض).
+- ✅ **Server Room** (تحت، جنب الـ vault).
+- ✅ **Work In Progress** (تحت خالص، لوحده).
+- ✅ **Manual Fulfillment**، **Automated Fulfillment**، **Perso Machine** (الأماكن اللي فيها ماكينات، في الجهة اليمين).
+
+### 4. ⚠ نقط الصورة غير الواضحة
+- ⚠ العنوان الصغير فوق (اسم الـ studio) مش واضح.
+- ⚠ مكان الـ Destruction بالظبط (في الجهة اليمين لوحده، ولا جوه الـ PIN production).
+- ⚠ الـ Shipping and Receiving في الجهتين: هل كل واحد له باب خارجي خاص بيه.
+- ⚠ الأسهم والأبواب الصغيرة على المخطط، معناها اتجاه الحركة مش واضح.
+
+### 5. ملاحظات مقارنة مع الملف
+- ✅ الـ Pre-press بيقع في الـ manufacturing، وده متوافق مع الجزء 12.
+- ✅ الـ Server room بيقع في الـ personalization، جنب الـ vault، وده متوافق مع الجزء 13.
+- ✅ الـ Personalization فيه **Work In Progress** لوحده، ودي إضافة مش موجودة في الجزء 13 (ملحوظة للتحديث).
