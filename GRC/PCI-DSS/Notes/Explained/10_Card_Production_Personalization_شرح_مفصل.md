@@ -415,3 +415,52 @@
 - ⚠ الـ requirement الرسمي للـ Mantrap في PCI card production.
 - ⚠ إزاي الـ Destruction Room بيتتسجل وبيتراجع (log، CCTV، شهود).
 - ⚠ مكان الـ Shipping & Delivery بالظبط (داخل ولا بره).
+
+---
+
+## الجزء 13 — الـ Personalization Facility: الرومز، الـ Security Control Room، والـ PIN Printing (من النقاش الصوتي)
+
+> ملحوظة: التفريغ فيه تناقض في موضوع الـ network جوه الـ personalization server، والنقاط اتلخصت هنا. أي حاجة متناقضة أو مش متأكدة معلمة بـ ⚠.
+
+### 1. الـ Security Control Room (SCR)
+- ✅ كل حاجه بتحصل جوه الـ HSM (الـ CCTV والـ alarms والـ access logs) لازم **تتراقب (Monitored)** من مكان واحد.
+- ✅ المكان ده اسمه **Security Control Room**.
+- ✅ **Option تانية:** بدل ما يبقى Room منفصل، ممكن يبقى **جوه الـ Reception** ويتقسم لـ قسمين: **Reception** و**SCR**.
+
+### 2. الرومز في الـ Personalization Facility (لو المصنع بيعمل بيرسوناليزيشن بس)
+| الروم | ليه موجودة | الحالة |
+|---|---|---|
+| **Server Room** | فيها الـ personalization system والـ HSM بتاعه | ✅ Dedicated |
+| **Destruction Room** | إتلاف المواد الفاشلة أو الـ tests | ✅ لازم تكون موجودة |
+| **Vault** | تخزين الكروت الفاضية والمواد الجاهزة | ✅ |
+| **Shipping & Delivery** | تسليم الكروت والـ PIN | ✅ |
+| **Work-in-Progress** | لو موجودة، بتبقى جوه نفس الـ HSM | ✅ (لو فيه تشغيل) |
+| **PIN Printing Room** | طباعة الـ PIN Mailer | ✅ (لو البنك لسه بيعمله) |
+| **Pre-press Room** | ❌ مش موجودة لأن الكارت مش بيتصمم هنا | ✅ |
+
+### 3. الـ Server Room (الـ Personalization)
+- ✅ الـ Personalization system بيتعمله **Dedicated HSM** منفصل عن الـ manufacturing.
+- ✅ الـ Server room ده **مش بيتعمل فيه Manufacturing**.
+- ⚠ **تناقض في النقاش:** قال إن الـ server room "مش متوصل بالنت" و"بيشوف نت"، والأرجح إن الصح:
+  - الـ perso system **لازم يكون معزول عن الإنترنت**، وبيستقبل الـ **Embossing file** بطريقة مؤمنة بس (secure channel).
+  - الـ **Firewalls** اللي اتذكرت بتحمي الـ connection دي، مش بتفتح الـ system للإنترنت.
+- ⚠ الـ **TP** (Terminal Processor?) اللي اتذكر محتاج تأكيد.
+- ✅ **الـ Embossing file لازم يكون Encrypted** من وقت ما يخرج من البنك لحد ما يوصل الـ server room.
+
+### 4. الـ PIN Printing Room (البن برينتنج)
+- ✅ في البنوك اللي لسه بتطبع PIN mailers، الطباعة بتحصل في **Room منفصل** خاص بيها.
+- ✅ **مينفعش** الـ PIN printing يحصل في نفس الـ room اللي بيتعمل فيه الكارت.
+- ✅ **الكارت والـ PIN بيتبعتوا منفصلين** (زي ما اتقال قبل كده): ممكن نفس الـ courier يكون، لكن **في يوم تاني** أو **Courier مختلف**.
+- ⚠ قال إن **90% من الـ PIN printing بقى Dead Value**، والنقاش بيقول إن التفعيل بقى **Online via SMS**. ده مش متأكد، والـ scale ممكن يكون مختلف.
+
+### 5. ملاحظات على التقسيم
+- ✅ لو المصنع بيعمل **Manufacturing + Personalization** مع بعض، لازم يكون فيه **Vault** واحد أو **Exchange** آمن بين الاتنين.
+- ✅ **الـ Destruction** يتعمل في مكان واحد بس، مش في الاتنين.
+- ✅ **الـ Shipping & Delivery** ممكن يكون واحد.
+
+### 6. ⚠ نقط مفتوحة للمحاضرة
+1. هل الـ server room متوصل بالإنترنت ولا معزول بالكامل؟ (التفريغ متناقض)
+2. الـ **TP** اللي اتذكر إيه بالظبط؟
+3. مكان الـ **Shipping & Delivery** (داخل ولا على الحدود)؟
+4. الـ **Exchange** الآمن بين الـ Manufacturing والـ Personalization: إزاي بيتم؟
+5. نسبة الـ **PIN mailer** اللي لسه شغال وإزاي التفعيل بيتم.
