@@ -1129,3 +1129,40 @@
 - ⚠ الـ access control مش واضح على كل الأبواب.
 - ⚠ الـ scope مكتوب فيه Manufacturing مع إن المخطط كله personalization.
 - ⚠ الـ WIP في البيرسوناليزيشن موجود على المخطط ومش مذكور في الجزء 13.
+
+---
+
+## الجزء 32 — مخطط الـ Physical Security Assessment Template (المخطط الكامل للمصنع)
+
+> ملحوظة: ده المخطط الكامل للـ facility (مش المنطقة بتاعة البيرسوناليزيشن بس). التفريغ من صورة الشريحة، والتفاصيل اللي مش واضحة معلمة بـ ⚠.
+
+### 1. المناطق على المخطط
+- ✅ **Shipping & Delivery** (شمال، عمود طويل، عليه رسم عربية).
+- ✅ **Shipping & Receiving** (فوق، مربع واحد، مش مقسوم) ← **ده من الأخطاء الـ 3 اللي اتقالت**.
+- ✅ **Server Room** (وسط شمال، جوه الـ HSA).
+- ✅ **PIN Production** و**Destruction** (فوق الوسط، واحد فوق التاني).
+- ✅ **Vault** (وسط يمين، جنب الـ PIN Production).
+- ✅ **HSA Entrance** (تحت الـ Vault، فوق الـ reception).
+- ✅ **Security Control Room (SCR)** (تحت شمال).
+- ✅ **Reception** مع **Verification Window** (تحت وسط) ← **مش مقسوم** (من الأخطاء الـ 3).
+- ✅ على اليمين: **Manual Fulfillment**، **Automated Fulfillment**، **Personalization Machine**، **Work In Progress (WIP)**.
+- ✅ **Public corridor** تحت.
+
+### 2. الـ CCTV على المخطط
+- ✅ كاميرا في **Shipping & Delivery**.
+- ✅ كاميرا في **Shipping & Receiving**.
+- ✅ كاميرا في **Server Room**.
+- ✅ كاميرا فوق في النص (ممر عام).
+- ✅ كاميرا في **Automated Fulfillment**.
+- ⚠ مفيش كاميرا واضحة في **PIN Production** و**Destruction** و**Vault** و**Reception** و**SCR** (الـ SCR عنده أيقونة كاميرا، والـ Reception ممكن لأ). ⚠ محتاج مراجعة.
+
+### 3. الأبواب والـ interlock
+- ✅ **Vault**: فيه باب تحت (على الممر الداخلي) وفيه شباك صغير من ناحية الـ PIN Production.
+- ⚠ **الأخطاء اللي اتقالت:** الـ Vault بيطلع على الـ HSA مباشرة (وده في الصورة بيظهر من باب الـ Vault على الممر اللي فيه الـ HSA Entrance). ⚠ محتاج مراجعة نقطة الخروج.
+- ✅ **HSA Entrance** مربع فوق الـ reception، والباب بتاعه على الـ reception.
+
+### 4. مقارنة بالجزء 31
+- ✅ الخطأ الأول (Shipping & Receiving مش متقسم): **لسه موجود** في المخطط.
+- ✅ الخطأ التاني (Reception مش متقسم): **لسه موجود**.
+- ✅ الخطأ التالت (Vault يطلع على HSA): **موجود** في الصورة (⚠ على الشكل بالظبط).
+- ✅ الـ SCR موجود في المخطط جنب الـ Reception، وده متوافق مع الجزء 24.
