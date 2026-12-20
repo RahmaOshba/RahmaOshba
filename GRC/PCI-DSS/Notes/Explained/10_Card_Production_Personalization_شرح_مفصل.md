@@ -751,3 +751,57 @@
 2. سُمك الحيطة (30 سم، 40 سم): ⚠ مواصفة الحيطة الفعلية.
 3. الـ emergency exit: إزاي الـ drill بيتسجل بالظبط.
 4. مكان المصنع: معايير الـ location.
+
+---
+
+## الجزء 21 — الـ Mobile Provisioning، الـ Access لكل Room جوه الـ HSM، والـ Exchange بين الـ HSMs (من النقاش الصوتي)
+
+> ملحوظة: النقاش ده طويل ومتقطع، والنقاط اتلخصت هنا. أي رقم أو تفصيلة مش متأكدة منها معلمة بـ ⚠. الجملة الأخيرة (الـ fire doors) اتقطعت، فالنقطة دي ناقصة.
+
+### 1. الـ Rooms والـ Interlocking
+- ✅ الـ rooms دي **Control rooms** (كنترولات مش مكان تشغيل)، وفي **3 rooms interlocking** (مقفولة بالتتابع). ⚠ تفاصيل الـ interlocking هتتكلم عنها في الـ delivery.
+
+### 2. الـ Mobile Provisioning والـ Online Personalization
+- ⚠ الـ mobile provisioning **لسه مش منتشر في مصر** (حسب النقاش).
+- ✅ الـ **online personalization**: بيتبعت الـ embossing data والتفاصيل للكارت **عن طريق الـ network** (من غير ما يتعملها tools)، والشريحة بتتعمل لها personalization.
+- ✅ **لو manufacturing و personalization في نفس الـ environment**، لازم يبقوا في **HSM مختلف** (Different HSM).
+
+### 3. الـ Access Control جوه الـ HSM (كل Room)
+- ✅ كل Room جوه الـ HSM لازم يكون فيه **Access control** (person by person access).
+- ✅ **Anti-passback** لازم يتطبق (عشان الشخص ما يرجعش يدخل بكارته بعد ما خرج من غير ما يتسجل).
+- ✅ **الـ Presence (التواجد):** لو واحد دخل لوحده ومحدش تاني دخل لمدة **60 ثانية** → لازم يتبعت **Alarm** للـ **SCR**. ⚠ الرقم ده محتاج تأكيد.
+- ✅ **آخر واحد يخرج من الـ HSM** → لازم يتبعت **Alarm** للـ **SCR** (إن مفيش حد تاني جوه). ⚠ محتاج تأكيد.
+- ✅ **Motion detector** في كل Room. لو اتحس حد وعدد الأشخاص المسجلين = 0 → **Alarm** للـ SCR (Audible).
+
+### 4. الممنوعات جوه الـ HSM
+- ✅ الأجهزة الإلكترونية (الموبايل، الكاميرات، اللابتوب).
+- ✅ الأشياء المعدنية والشخصية.
+- ✅ لازم يتسابوا **قبل الـ mantrap**.
+
+### 5. أنواع الـ Mantrap
+- ✅ **Airlock**: غرفة بين بابين، الباب الأول بيتقفل قبل ما التاني يتفتح.
+- ✅ **Single slice (سنجل سلايس)**: باب حديد، الشخص بيدخل فيه واحد واحد.
+- ✅ الـ access جوه الـ HSM **لازم** يكون عن طريق **mantrap** (person by person).
+
+### 6. الـ Exchange بين الـ HSMs (Transfer of physical materials)
+- ✅ لو عندك **فولت** وعايز تنقل مواد للـ **HSM التانية** (مثلاً Working progress)، ممكن تتعمل بـ **exchange slot** (فتحة/باب بين الاتنين).
+- ✅ الـ exchange بيتعمل بين **HSMs في نفس الـ facility** بس، مش بين مباني مختلفة.
+- ✅ كل HSM ليها **باب** خاص بيها بيتفتح بالـ access، والـ hand-off بيتم بين الاتنين.
+- ✅ **مش مسموح** لأي حد يدخل الـ room التانية من غير authorization.
+
+### 7. الـ Windows والـ Doors
+- ✅ الـ windows في الـ HSM لازم تكون **bullet resistant**.
+- ✅ ممنوع أي **view** للعمليات جوه الـ HSM من بره.
+- ✅ **الباب لو اتفتح أكتر من 30 ثانية** → لازم يطلع **Alarm** (⚠ الرقم ده محتاج تأكيد).
+- ✅ **الـ HSM لازم يكون فيه 4 أبواب** (⚠ محتاج تأكيد).
+
+### 8. مبدأ "Minimum number of persons"
+- ✅ في الـ HSM **مينيمم عدد الأشخاص المصرح لهم** (minimum number of authorized persons).
+- ✅ الـ rooms المنفصلة جوه الـ HSM لازم تحقق كل متطلبات الـ HSM ما عدا الـ person-by-person access.
+
+### 9. ⚠ نقط مفتوحة
+1. رقم الـ 60 ثانية (الـ presence alarm).
+2. آخر واحد يخرج من الـ HSM: هل الـ alarm بيتبعت أوتوماتيك؟
+3. الـ 30 ثانية للباب، وعدد الأبواب (4).
+4. الـ fire doors: الجملة اتقطعت، ومحتاجين نكملها.
+5. الـ mobile provisioning: هل بيتعمل في مصر ولا لأ.
