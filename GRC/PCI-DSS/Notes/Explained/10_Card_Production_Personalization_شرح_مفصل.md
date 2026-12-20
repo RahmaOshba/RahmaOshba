@@ -1166,3 +1166,27 @@
 - ✅ الخطأ التاني (Reception مش متقسم): **لسه موجود**.
 - ✅ الخطأ التالت (Vault يطلع على HSA): **موجود** في الصورة (⚠ على الشكل بالظبط).
 - ✅ الـ SCR موجود في المخطط جنب الـ Reception، وده متوافق مع الجزء 24.
+
+---
+
+## الجزء 33 — مخطط Card Manufacturing & Personalization Area (النسخة المعدّلة)
+
+> ملحوظة: ده المخطط الجديد اللي فيه تقسيم أوضح. التفريغ من الشريحة، والنقاط المش واضحة معلمة بـ ⚠.
+
+### 1. مقارنة بالأخطاء الـ 3 (الجزء 31)
+1. **Shipping & Receiving:** ✅ متقسم لـ 3 غرف بتسلسل: SR-1 (External) ← SR-2 (Inspection/Staging) ← SR-3 (Internal to HSA).
+2. **Reception:** ✅ اتفصل. Reception مع Mantrap (Controlled Entrance) على الشمال، وSCR منفصل جنبه.
+3. **الـ Vault:** ✅ الباب بيفتح على المنطقة الوسطى، مش مباشرة على الـ HSA Entrance. ⚠ محتاج تأكيد إن ده بيحل الخطأ التالت بالظبط.
+
+### 2. المناطق الجديدة على المخطط
+- ✅ Material Preparation (Inlay/Components)، وWork In Progress (WIP)، وFulfillment (Manual/Automated).
+- ✅ Card Manufacturing (Card body preparation)، وPersonalization (Data encoding & printing).
+- ✅ IT / Server Room وKey Management Room جنب بعض، تحت.
+- ✅ Vault (Card stock & sensitive material)، وDestruction (Card & material destruction) تحت الـ Vault.
+- ✅ HSA Entrance (Person-by-Person) تحت، مع قارئين كروت على الجنبين.
+
+### 3. ⚠ نقط للمراجعة
+1. **Card Manufacturing و Personalization في نفس الـ hall:** المخطط بيوضحهم في نفس المنطقة بفاصل. الجزء 21 قال إنهم لازم يكونوا في HSM مختلف، والمعيار (ص 29) بيقول مناطق منفصلة جوه الـ HSA، فالتصحيح في الجزء 21 محتاج يتعمل.
+2. **الـ Vault:** الباب بيفتح على الـ hall، ولازم نتأكد إن الـ hall ده مش بيوصل للـ HSA Entrance مباشرة.
+3. **الـ Mantrap:** موجود على مدخل الـ reception، مش واضح إذا كان فيه mantrap على مدخل الـ HSA نفسه غير الـ person-by-person.
+4. **الفاصل بين Card Manufacturing و Personalization:** لازم يتأكد إن مفيش view بينهم.
