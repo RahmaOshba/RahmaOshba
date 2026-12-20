@@ -805,3 +805,57 @@
 3. الـ 30 ثانية للباب، وعدد الأبواب (4).
 4. الـ fire doors: الجملة اتقطعت، ومحتاجين نكملها.
 5. الـ mobile provisioning: هل بيتعمل في مصر ولا لأ.
+
+---
+
+## الجزء 22 — الـ Feedback Room، وقائمة المراجع (الـ Auditor Checklist)، والـ Server Room وكي مانجمنت (من النقاش الصوتي)
+
+> ملحوظة: النقاش ده متقطع، والنقاط اتلخصت هنا. أي تفصيلة مش متأكدة منها معلمة بـ ⚠. الجملة الأخيرة (الـ certification) اتقطعت فالنقطة دي ناقصة.
+
+### 1. الـ Rooms الجديدة اللي اتذكرت
+- ⚠ **Feedback room** جوه الـ HSM: فيه بيتعمل **كود الديزاين**، وبيتسلم للـ **Work in progress** (سيبريت).
+- ✅ الـ **Work in progress** لازم يكون **Separate** ومقاومته (walls) مش أقل من باقي الـ HSM. (المواد اللي فيه كارد ومواد كاملة)
+- ✅ الـ **Server room** لازم يكون سيبريت، وفيه **Key management room** (الاتنين Separate ضمن الـ HSM).
+
+### 2. الـ Auditor Checklist: 5 حاجات بيبص عليها جوه الـ HSM
+1. **الـ Devices:**
+   - ✅ Fire alarm موجود.
+   - ✅ Motion sensor موجود.
+   - ✅ CCTV بيغطي كل حاجة.
+   - ✅ Access control شغال وبيمنع الـ anti-passback.
+2. **التقسيم (Layout):** الـ rooms والـ outputs.
+3. **المواد (Construction):** الأبواب والحيطان، ولو فيه ويندوز بتتفتح، ولو فيه أي حاجة مش صح بالنسبة للكنترولات.
+4. **الـ Alerts:**
+   - هل الباب بيتقفل على طول؟
+   - لو اتفتح 30 ثانية، إيه اللي بيحصل؟
+   - لو واحد دخل لوحده، لازم الـ alarm يضرب بعد الوقت المحدد.
+5. **Documentation (الدليل):** بيراجع الـ records والـ evidence.
+
+### 3. اختبار الـ Access Matrix
+- ✅ الـ auditor بيتأكد إن **شخصين دخلوا بنفس الكارت** (Duplicate) مايعدّوش، عشان يتأكد إن الـ access matrix معمولة صح.
+
+### 4. الـ Delivery والـ Materials Tracking
+- ✅ كل حركة مادية (Material) لازم يبقى فيها **Date & time**.
+- ✅ لازم يبقى فيها **توقيع 2 أشخاص**.
+- ✅ الـ logs دي بتتراجع من الـ auditor.
+
+### 5. الـ Server Room (الـ Personalization)
+- ✅ الـ server room فيه: **HSM**، كل الـ **servers**، **Power**، **Network devices**.
+- ✅ **Data preparation**: التعامل مع الـ **embossing file** عشان يتجهز للطباعة.
+- ✅ الـ **Key management room** جوه نفس الـ HSM، بس سيبريت عن الـ server room.
+- ✅ الـ server room والـ key management room **مش بيتعملهم zoom**: ممنوع أي **zoom** أو **camera** عشان ما يتشافش الـ keys أو الـ passwords على الشاشة.
+
+### 6. الـ Physical vs Logical
+- ✅ في **Physical standard** (المواد والحيطان والأبواب) و**Logical standard** (الـ systems والـ data).
+- ✅ الاتنين ليهم **Certification** (شهادة) منفصلة.
+- ⚠ الجملة الخاصة بالـ certification اتقطعت، والـ details ناقصة.
+
+### 7. الماتيريال اللي بتتخزن في الـ vault
+- ✅ الكروت الفاضية، والـ components، ومواد الـ personalization، ومواد الـ destruction، والـ test (لو موجود).
+- ⚠ النقاش ذكر إن الـ "courses" (الكورسات/الـ batches) بتتحفظ، ومحتاج تأكيد المعنى.
+
+### 8. نقط مفتوحة
+1. الـ Feedback room: إيه بالظبط وإزاي بيتسلم للـ WIP.
+2. الـ certification (الجملة اتقطعت).
+3. الـ "courses" يعني إيه بالظبط.
+4. الـ zoom: هل ممنوع على الـ server room والـ key room بس، ولا على كل الـ rooms؟
